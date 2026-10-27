@@ -3,25 +3,37 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #f8fafc;
+  --foreground: #0f172a;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+/* Certificate Styles & Golden Gradients */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #aa823b 0%, #dfb962 50%, #856226 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-border {
+  border-image: linear-gradient(to right, #856226, #dfb962, #eed596, #dfb962, #856226) 1;
+}
+
+@media print {
+  body {
+    background: transparent;
+  }
+  .no-print {
+    display: none !important;
   }
 }
