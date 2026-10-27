@@ -80,6 +80,13 @@ export default function VerifyPage() {
 
     const normalizedId = (id || '').trim().toUpperCase();
 
+    // Check if it's an explicit invalid sample test
+    if (normalizedId === 'CERT-2026-INVALID' || normalizedId === 'INVALID' || normalizedId === 'CERT-INVALID-DEMO') {
+      setStatus('invalid');
+      setCertificate(null);
+      return;
+    }
+
     // Check if it's a sample test certificate
     if (SAMPLE_CERTIFICATES[normalizedId]) {
       const sample = SAMPLE_CERTIFICATES[normalizedId];
@@ -120,7 +127,44 @@ export default function VerifyPage() {
     <div className="site-shell min-h-screen flex flex-col justify-between bg-[#F8FAFC]">
       <Header />
 
-      <main className="container py-12 flex-1 flex items-center justify-center">
+      <main className="container py-8 sm:py-12 flex-1 flex flex-col items-center justify-center px-4">
+        {/* Sample State Switcher Pills */}
+        <div className="mb-6 flex flex-wrap items-center justify-center gap-2 max-w-lg w-full">
+          <span className="text-[11px] font-bold text-[#465571] uppercase tracking-wider mr-1">
+            Test Demos:
+          </span>
+          <Link
+            to="/verify/CERT-2026-SAMPLE"
+            className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
+              status === 'valid'
+                ? 'bg-[#E8F7EE] text-[#166534] border border-[#BBF7D0]'
+                : 'bg-white text-[#465571] border border-[#DCE5F5] hover:bg-slate-50'
+            }`}
+          >
+            🟢 Valid Sample
+          </Link>
+          <Link
+            to="/verify/CERT-2026-REVOKED"
+            className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
+              status === 'revoked'
+                ? 'bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]'
+                : 'bg-white text-[#465571] border border-[#DCE5F5] hover:bg-slate-50'
+            }`}
+          >
+            🟡 Revoked Sample
+          </Link>
+          <Link
+            to="/verify/CERT-2026-INVALID"
+            className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
+              status === 'invalid'
+                ? 'bg-[#FFF1F2] text-[#9F1239] border border-[#FECDD3]'
+                : 'bg-white text-[#465571] border border-[#DCE5F5] hover:bg-slate-50'
+            }`}
+          >
+            🔴 Invalid Sample
+          </Link>
+        </div>
+
         <div className="w-full max-w-lg">
           {/* Top Brand Banner */}
           <div className="text-center mb-6">
@@ -183,7 +227,7 @@ export default function VerifyPage() {
               <div
                 style={{
                   backgroundColor: '#FFF1F2',
-                  padding: '24px',
+                  padding: '28px 20px',
                   textAlign: 'center',
                   borderBottom: '1px solid #FECDD3',
                 }}
@@ -198,33 +242,34 @@ export default function VerifyPage() {
                     display: 'grid',
                     placeItems: 'center',
                     margin: '0 auto 12px',
+                    boxShadow: '0 4px 12px rgba(225,29,72,0.15)',
                   }}
                 >
-                  <XCircle size={32} />
+                  <XCircle size={34} />
                 </div>
-                <h2 className="font-['Manrope'] text-xl font-extrabold text-[#9F1239]">
+                <h2 className="font-['Manrope'] text-2xl font-extrabold text-[#9F1239] tracking-tight">
                   Invalid Certificate. No record found.
                 </h2>
-                <p className="text-xs text-[#BE123C] mt-1">
-                  ID: <span className="font-mono font-bold">{id}</span>
+                <p className="text-xs text-[#BE123C] font-semibold mt-1">
+                  ID: <span className="font-mono bg-white px-2 py-0.5 rounded border border-rose-200">{id}</span>
                 </p>
               </div>
 
               <div className="p-6 text-xs text-[#465571] space-y-3">
-                <p className="font-bold text-[#101B36]">Possible reasons:</p>
-                <ul className="list-disc list-inside space-y-1 text-slate-500 pl-1">
-                  <li>The certificate ID was typed incorrectly.</li>
-                  <li>The certificate has not been officially registered in the DocuVerity database.</li>
-                  <li>The credential may be counterfeit or modified.</li>
+                <p className="font-bold text-[#101B36]">Verification Security Warnings:</p>
+                <ul className="list-disc list-inside space-y-1.5 text-slate-600 pl-1">
+                  <li>No matching record exists in the official DocuVerity cryptographic registry.</li>
+                  <li>The certificate ID may have been mistyped or modified.</li>
+                  <li>The credential may be counterfeit or revoked before issuance.</li>
                 </ul>
 
-                <div className="pt-2 border-t border-[#DCE5F5] flex items-center justify-between">
-                  <span className="text-[11px] text-slate-500">Want to test a verified sample?</span>
+                <div className="pt-3 border-t border-[#DCE5F5] flex flex-col sm:flex-row items-center justify-between gap-2">
+                  <span className="text-[11px] text-slate-500">Want to test an official sample?</span>
                   <Link
                     to="/verify/CERT-2026-SAMPLE"
                     className="text-[#2563EB] font-bold text-xs hover:underline inline-flex items-center gap-1"
                   >
-                    View Sample ID <ArrowRight size={13} />
+                    View Valid Sample <ArrowRight size={13} />
                   </Link>
                 </div>
               </div>
@@ -249,7 +294,7 @@ export default function VerifyPage() {
               <div
                 style={{
                   backgroundColor: '#FEF3C7',
-                  padding: '24px',
+                  padding: '28px 20px',
                   textAlign: 'center',
                   borderBottom: '1px solid #FDE68A',
                 }}
@@ -266,12 +311,12 @@ export default function VerifyPage() {
                     margin: '0 auto 12px',
                   }}
                 >
-                  <AlertTriangle size={32} />
+                  <AlertTriangle size={34} />
                 </div>
-                <h2 className="font-['Manrope'] text-xl font-extrabold text-[#92400E]">
+                <h2 className="font-['Manrope'] text-2xl font-extrabold text-[#92400E] tracking-tight">
                   This certificate has been revoked.
                 </h2>
-                <p className="text-xs text-[#B45309] mt-1">
+                <p className="text-xs text-[#B45309] mt-1.5 leading-relaxed">
                   This credential was previously issued by DocuVerity, but has since been officially revoked and is no longer valid.
                 </p>
               </div>
@@ -292,7 +337,7 @@ export default function VerifyPage() {
               </div>
 
               <div className="bg-[#F8FAFC] px-6 py-3 border-t border-[#DCE5F5] text-center text-[11px] text-[#465571]">
-                Issued by DocuVerity
+                Issued by DocuVerity • Cryptographically Revoked
               </div>
             </div>
           )}
@@ -312,7 +357,7 @@ export default function VerifyPage() {
               <div
                 style={{
                   backgroundColor: '#E8F7EE',
-                  padding: '24px',
+                  padding: '28px 20px',
                   textAlign: 'center',
                   borderBottom: '1px solid #BBF7D0',
                 }}
@@ -327,6 +372,7 @@ export default function VerifyPage() {
                     display: 'grid',
                     placeItems: 'center',
                     margin: '0 auto 12px',
+                    boxShadow: '0 4px 12px rgba(22,163,74,0.15)',
                   }}
                 >
                   <CheckCircle2 size={34} />
@@ -344,7 +390,7 @@ export default function VerifyPage() {
                   <span className="text-[11px] font-bold text-[#465571] uppercase tracking-wider block">
                     Certificate Recipient
                   </span>
-                  <h3 className="font-['Manrope'] text-2xl font-extrabold text-[#101B36] mt-1">
+                  <h3 className="font-['Manrope'] text-2xl sm:text-3xl font-extrabold text-[#101B36] mt-1">
                     {certificate.name}
                   </h3>
                 </div>
@@ -365,7 +411,7 @@ export default function VerifyPage() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#DCE5F5]">
                       <span className="text-[10px] uppercase font-bold text-[#465571] block">
                         Certificate ID
@@ -399,7 +445,7 @@ export default function VerifyPage() {
                     </div>
                   )}
 
-                  <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#DCE5F5] flex items-center justify-between">
+                  <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#DCE5F5] flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                     <div>
                       <span className="text-[10px] uppercase font-bold text-[#465571] block">
                         Issuing Authority
@@ -417,8 +463,8 @@ export default function VerifyPage() {
                 <div className="pt-2 text-center">
                   <Link
                     to="/sample"
-                    className="button button-quiet"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px' }}
+                    className="button button-quiet w-full sm:w-auto"
+                    style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '12px' }}
                   >
                     <Eye size={14} />
                     <span>View Certificate Design & PDF Download</span>
