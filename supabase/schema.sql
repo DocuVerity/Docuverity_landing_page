@@ -1,7 +1,7 @@
--- Docuverity Certificate Verification Platform
--- Supabase Database Schema & Row Level Security Setup
+-- DocuVerity Certificate Verification Platform
+-- Supabase Schema, Row Level Security, and Public Verification RPC
 
--- 1. Create profiles table
+-- 1. Profiles Table
 CREATE TABLE IF NOT EXISTS public.profiles (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   full_name TEXT NOT NULL,
@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
 );
 
--- 2. Create certificates table
+-- 2. Certificates Table
 CREATE TABLE IF NOT EXISTS public.certificates (
   id TEXT PRIMARY KEY, -- e.g. CERT-2026-A7K9Q2
   user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS public.certificates (
   revoked BOOLEAN NOT NULL DEFAULT false
 );
 
--- Create indexes for performance
+-- Indexes for performance
 CREATE INDEX IF NOT EXISTS idx_certificates_user_id ON public.certificates(user_id);
 CREATE INDEX IF NOT EXISTS idx_certificates_revoked ON public.certificates(revoked);
 CREATE INDEX IF NOT EXISTS idx_profiles_role ON public.profiles(role);
@@ -32,7 +32,7 @@ CREATE INDEX IF NOT EXISTS idx_profiles_role ON public.profiles(role);
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.certificates ENABLE ROW LEVEL SECURITY;
 
--- Helper function to check if current user is admin without recursion
+-- Helper function to check if caller is an admin
 CREATE OR REPLACE FUNCTION public.is_admin()
 RETURNS BOOLEAN AS $$
 BEGIN
@@ -43,7 +43,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
--- 4. RLS Policies for `profiles`
+-- 4. RLS Policies for Profiles
 DROP POLICY IF EXISTS "Users can read own profile" ON public.profiles;
 CREATE POLICY "Users can read own profile"
   ON public.profiles
@@ -56,17 +56,17 @@ CREATE POLICY "Admins can read all profiles"
   FOR SELECT
   USING (public.is_admin());
 
-DROP POLICY IF EXISTS "Admins can update all profiles" ON public.profiles;
-CREATE POLICY "Admins can update all profiles"
-  ON public.profiles
-  FOR UPDATE
-  USING (public.is_admin());
-
 DROP POLICY IF EXISTS "Admins can insert profiles" ON public.profiles;
 CREATE POLICY "Admins can insert profiles"
   ON public.profiles
   FOR INSERT
   WITH CHECK (public.is_admin());
+
+DROP POLICY IF EXISTS "Admins can update profiles" ON public.profiles;
+CREATE POLICY "Admins can update profiles"
+  ON public.profiles
+  FOR UPDATE
+  USING (public.is_admin());
 
 DROP POLICY IF EXISTS "Admins can delete profiles" ON public.profiles;
 CREATE POLICY "Admins can delete profiles"
@@ -74,13 +74,15 @@ CREATE POLICY "Admins can delete profiles"
   FOR DELETE
   USING (public.is_admin());
 
--- 5. RLS Policies for `certificates`
+-- 5. RLS Policies for Certificates
+-- Member can read ONLY their own certificates.
 DROP POLICY IF EXISTS "Members can read own certificates" ON public.certificates;
 CREATE POLICY "Members can read own certificates"
   ON public.certificates
   FOR SELECT
   USING (auth.uid() = user_id);
 
+-- Admins have full access
 DROP POLICY IF EXISTS "Admins can read all certificates" ON public.certificates;
 CREATE POLICY "Admins can read all certificates"
   ON public.certificates
@@ -105,8 +107,40 @@ CREATE POLICY "Admins can delete certificates"
   FOR DELETE
   USING (public.is_admin());
 
--- 6. Optional: Trigger to automatically create a profile row if a user signs up via auth
--- (Note: For members created via Admin API, our server action inserts directly or relies on this trigger)
+-- 6. Public Verify Function (Section 4 of Project Plan)
+-- Mark SECURITY DEFINER so anonymous public users can look up a certificate by ID,
+-- returning only safe fields without listing the table or exposing user IDs.
+CREATE OR REPLACE FUNCTION public.verify_certificate(cert_id TEXT)
+RETURNS TABLE (
+  id TEXT,
+  name TEXT,
+  role TEXT,
+  type TEXT,
+  start_date DATE,
+  end_date DATE,
+  issued_at TIMESTAMPTZ,
+  revoked BOOLEAN
+) AS $$
+BEGIN
+  RETURN QUERY
+  SELECT
+    c.id,
+    c.name,
+    c.role,
+    c.type,
+    c.start_date,
+    c.end_date,
+    c.issued_at,
+    c.revoked
+  FROM public.certificates c
+  WHERE c.id = cert_id;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- Grant execution to anon and authenticated roles
+GRANT EXECUTE ON FUNCTION public.verify_certificate(TEXT) TO anon, authenticated;
+
+-- 7. Trigger to keep profiles in sync on auth sign-up
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -128,12 +162,3 @@ DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 CREATE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
-
--- 7. Instructions for creating your first Admin account:
--- Option A: Sign up in Supabase Authentication Dashboard or via the app,
--- then execute this SQL replacing 'your-admin-email@example.com':
---
--- UPDATE public.profiles
--- SET role = 'admin'
--- WHERE email = 'your-admin-email@example.com';
-
