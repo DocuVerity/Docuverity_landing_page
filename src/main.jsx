@@ -16,6 +16,7 @@ import AdminMembersPage from './pages/AdminMembersPage';
 import AdminNewCertificatePage from './pages/AdminNewCertificatePage';
 import AdminCertificateViewPage from './pages/AdminCertificateViewPage';
 import VerifyPage from './pages/VerifyPage';
+import SampleCertificatePage from './pages/SampleCertificatePage';
 
 function App() {
   return (
@@ -24,6 +25,9 @@ function App() {
         <Routes>
           {/* Public Landing Page */}
           <Route path="/" element={<LandingPage />} />
+
+          {/* Public Sample Certificate Preview & Download */}
+          <Route path="/sample" element={<SampleCertificatePage />} />
 
           {/* Public Auth Routes */}
           <Route path="/login" element={<LoginPage />} />
@@ -99,4 +103,3 @@ root.render(
     <App />
   </React.StrictMode>
 );
-

@@ -10,21 +10,58 @@ import {
   Hash,
   User,
   Loader2,
-  ArrowRight
+  ArrowRight,
+  Eye,
+  Info
 } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { certificateConfig } from '../certificateConfig';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 
 function formatDate(dateStr) {
   if (!dateStr) return 'N/A';
-  return new Date(dateStr).toLocaleDateString('en-US', {
+  const date = new Date(dateStr);
+  return date.toLocaleDateString('en-US', {
     month: 'long',
     day: 'numeric',
     year: 'numeric',
   });
 }
+
+// Built-in sample mock certificates for immediate testing and verification
+const SAMPLE_CERTIFICATES = {
+  'CERT-2026-SAMPLE': {
+    id: 'CERT-2026-SAMPLE',
+    name: 'Alex M. Johnson',
+    role: 'Automotive Verification Engineer Intern',
+    type: 'Completion',
+    start_date: '2026-06-01',
+    end_date: '2026-10-25',
+    issued_at: '2026-10-26T10:00:00.000Z',
+    revoked: false,
+  },
+  'SAMPLE': {
+    id: 'CERT-2026-SAMPLE',
+    name: 'Alex M. Johnson',
+    role: 'Automotive Verification Engineer Intern',
+    type: 'Completion',
+    start_date: '2026-06-01',
+    end_date: '2026-10-25',
+    issued_at: '2026-10-26T10:00:00.000Z',
+    revoked: false,
+  },
+  'CERT-2026-REVOKED': {
+    id: 'CERT-2026-REVOKED',
+    name: 'Sam R. Davis',
+    role: 'Associate Verification Analyst',
+    type: 'Appreciation',
+    start_date: '2026-01-15',
+    end_date: '2026-05-30',
+    issued_at: '2026-06-01T12:00:00.000Z',
+    revoked: true,
+  },
+};
 
 export default function VerifyPage() {
   const { id } = useParams();
@@ -41,8 +78,23 @@ export default function VerifyPage() {
     }
     metaTag.content = 'noindex';
 
-    // Call verify_certificate RPC function (Section 4)
+    const normalizedId = (id || '').trim().toUpperCase();
+
+    // Check if it's a sample test certificate
+    if (SAMPLE_CERTIFICATES[normalizedId]) {
+      const sample = SAMPLE_CERTIFICATES[normalizedId];
+      setCertificate(sample);
+      setStatus(sample.revoked ? 'revoked' : 'valid');
+      return;
+    }
+
+    // Call verify_certificate RPC function if Supabase is configured
     async function verify() {
+      if (!isSupabaseConfigured) {
+        setStatus('invalid');
+        return;
+      }
+
       try {
         const { data, error } = await supabase.rpc('verify_certificate', {
           cert_id: id,
@@ -53,11 +105,7 @@ export default function VerifyPage() {
         } else {
           const cert = data[0];
           setCertificate(cert);
-          if (cert.revoked) {
-            setStatus('revoked');
-          } else {
-            setStatus('valid');
-          }
+          setStatus(cert.revoked ? 'revoked' : 'valid');
         }
       } catch (err) {
         console.error('Verification error:', err);
@@ -65,11 +113,7 @@ export default function VerifyPage() {
       }
     }
 
-    if (id) {
-      verify();
-    } else {
-      setStatus('invalid');
-    }
+    verify();
   }, [id]);
 
   return (
@@ -166,13 +210,23 @@ export default function VerifyPage() {
                 </p>
               </div>
 
-              <div className="p-6 text-xs text-[#465571] space-y-2">
+              <div className="p-6 text-xs text-[#465571] space-y-3">
                 <p className="font-bold text-[#101B36]">Possible reasons:</p>
                 <ul className="list-disc list-inside space-y-1 text-slate-500 pl-1">
                   <li>The certificate ID was typed incorrectly.</li>
                   <li>The certificate has not been officially registered in the DocuVerity database.</li>
                   <li>The credential may be counterfeit or modified.</li>
                 </ul>
+
+                <div className="pt-2 border-t border-[#DCE5F5] flex items-center justify-between">
+                  <span className="text-[11px] text-slate-500">Want to test a verified sample?</span>
+                  <Link
+                    to="/verify/CERT-2026-SAMPLE"
+                    className="text-[#2563EB] font-bold text-xs hover:underline inline-flex items-center gap-1"
+                  >
+                    View Sample ID <ArrowRight size={13} />
+                  </Link>
+                </div>
               </div>
 
               <div className="bg-[#F8FAFC] px-6 py-3 border-t border-[#DCE5F5] text-center text-[11px] text-[#465571]">
@@ -359,6 +413,17 @@ export default function VerifyPage() {
                     </span>
                   </div>
                 </div>
+
+                <div className="pt-2 text-center">
+                  <Link
+                    to="/sample"
+                    className="button button-quiet"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px' }}
+                  >
+                    <Eye size={14} />
+                    <span>View Certificate Design & PDF Download</span>
+                  </Link>
+                </div>
               </div>
 
               <div className="bg-[#F8FAFC] px-6 py-3.5 border-t border-[#DCE5F5] text-center text-xs text-[#465571] font-semibold">
@@ -373,4 +438,3 @@ export default function VerifyPage() {
     </div>
   );
 }
-
