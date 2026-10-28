@@ -203,6 +203,7 @@ export const MyCertificates: React.FC = () => {
             <div className="overflow-x-auto flex justify-center py-2">
               <Certificate
                 id={activePreview.id}
+                elementId={`preview-cert-${activePreview.id}`}
                 name={activePreview.name}
                 role={activePreview.role}
                 type={activePreview.type}

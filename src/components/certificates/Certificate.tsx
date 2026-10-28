@@ -5,6 +5,7 @@ import { certificateConfig } from '../../lib/certificateConfig';
 
 export interface CertificateProps {
   id: string;
+  elementId?: string;
   name: string;
   role: string;
   type: string;
@@ -18,6 +19,7 @@ export interface CertificateProps {
 
 export const Certificate: React.FC<CertificateProps> = ({
   id,
+  elementId,
   name,
   role,
   type,
@@ -33,6 +35,7 @@ export const Certificate: React.FC<CertificateProps> = ({
 
   const siteUrl = import.meta.env.VITE_SITE_URL || window.location.origin;
   const verifyUrl = `${siteUrl}/verify/${id}`;
+  const domId = elementId || `certificate-${id}`;
 
   const formatDate = (dateStr?: string) => {
     if (!dateStr) return '';
@@ -73,7 +76,7 @@ export const Certificate: React.FC<CertificateProps> = ({
 
   const certificateInner = (
     <div
-      id={`certificate-${id}`}
+      id={domId}
       className={`certificate-capture-root ${staticCapture ? 'static' : ''} relative bg-white flex overflow-hidden shadow-2xl select-none`}
       style={{
         width: '1122px',

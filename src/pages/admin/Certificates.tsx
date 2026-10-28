@@ -157,9 +157,10 @@ export const AdminCertificates: React.FC = () => {
     setDownloadingId(cert.id);
     try {
       const sanitizedName = cert.name.replace(/[^a-zA-Z0-9_-]/g, '_');
-      await downloadCertificatePdf(`admin-cert-${cert.id}`, `${sanitizedName}-${cert.id}.pdf`);
+      await downloadCertificatePdf(`certificate-${cert.id}`, `${sanitizedName}-${cert.id}.pdf`);
     } catch (err) {
       console.error('Failed to download PDF', err);
+      alert('Failed to download PDF: ' + (err as Error).message);
     } finally {
       setDownloadingId(null);
     }
@@ -400,6 +401,7 @@ export const AdminCertificates: React.FC = () => {
             <div className="overflow-x-auto flex justify-center py-2">
               <Certificate
                 id={activePreview.id}
+                elementId={`preview-cert-${activePreview.id}`}
                 name={activePreview.name}
                 role={activePreview.role}
                 type={activePreview.type}

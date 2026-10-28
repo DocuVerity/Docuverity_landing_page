@@ -2,22 +2,37 @@ import html2canvas from 'html2canvas';
 import { jsPDF } from 'jspdf';
 
 export async function downloadCertificatePdf(
-  elementId: string,
+  elementIdOrCertId: string,
   fileName: string
 ): Promise<void> {
-  const element = document.getElementById(elementId);
+  let element = document.getElementById(elementIdOrCertId);
+
   if (!element) {
-    throw new Error(`Element #${elementId} not found for PDF capture.`);
+    const cleanId = elementIdOrCertId.replace(/^admin-cert-|^certificate-capture-|^certificate-|^preview-cert-/, '');
+    element =
+      document.getElementById(`certificate-${cleanId}`) ||
+      document.getElementById(`admin-cert-${cleanId}`) ||
+      document.getElementById(`certificate-capture-${cleanId}`) ||
+      document.getElementById(`preview-cert-${cleanId}`) ||
+      document.querySelector(`[id$="${cleanId}"]`);
+  }
+
+  if (!element) {
+    throw new Error(`Element #${elementIdOrCertId} not found for PDF capture.`);
   }
 
   if (document.fonts) {
-    await document.fonts.ready;
+    try {
+      await document.fonts.ready;
+    } catch {
+      // Continue if font readiness fails
+    }
   }
 
   element.classList.add('static');
 
   try {
-    const canvas = await html2canvas(element, {
+    const canvas = await html2canvas(element as HTMLElement, {
       scale: 2.5,
       useCORS: true,
       logging: false,
