@@ -1,17 +1,13 @@
 import { createClient } from '@supabase/supabase-js';
 
-const rawUrl = import.meta.env.VITE_SUPABASE_URL;
-const rawAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const defaultUrl = 'https://bxonewyjfimthuiuzpsh.supabase.co';
+const defaultAnonKey =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ4b25ld3lqZmltdGh1aXV6cHNoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMxMzg5ODgsImV4cCI6MjEwODcxNDk4OH0.IGIH968LyHiOHgudxv7jfGUTX3VxBhfONX-jAVRoWdE';
 
-export const isSupabaseConfigured = Boolean(
-  rawUrl &&
-  rawAnonKey &&
-  rawUrl !== 'https://your-project.supabase.co' &&
-  !rawUrl.includes('placeholder')
-);
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || defaultUrl;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || defaultAnonKey;
 
-const supabaseUrl = isSupabaseConfigured ? rawUrl : 'https://placeholder.supabase.co';
-const supabaseAnonKey = isSupabaseConfigured ? rawAnonKey : 'placeholder-anon-key';
+export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
