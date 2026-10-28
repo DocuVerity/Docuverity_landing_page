@@ -1,19 +1,25 @@
--- DocuVerity Certificate Verification Platform
--- Supabase Schema, Row Level Security, and Public Verification RPC
+-- ============================================================
+-- DocuVerity Supabase Database Schema & Security Setup
+-- Run this entire script in your Supabase project:
+-- Dashboard -> SQL Editor -> New Query -> Run
+-- ============================================================
 
--- 1. Profiles Table
+-- 1. Enable UUID Extension
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+
+-- 2. Profiles Table
 CREATE TABLE IF NOT EXISTS public.profiles (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
-  full_name TEXT NOT NULL,
+  full_name TEXT,
   email TEXT NOT NULL,
   role TEXT NOT NULL DEFAULT 'member' CHECK (role IN ('admin', 'member')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
 );
 
--- 2. Certificates Table
+-- 3. Certificates Table
 CREATE TABLE IF NOT EXISTS public.certificates (
-  id TEXT PRIMARY KEY, -- e.g. CERT-2026-A7K9Q2
-  user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
+  id TEXT PRIMARY KEY,
+  user_id UUID REFERENCES public.profiles(id) ON DELETE SET NULL,
   name TEXT NOT NULL,
   role TEXT NOT NULL,
   type TEXT NOT NULL DEFAULT 'Completion',
@@ -23,16 +29,17 @@ CREATE TABLE IF NOT EXISTS public.certificates (
   revoked BOOLEAN NOT NULL DEFAULT false
 );
 
--- Indexes for performance
+-- Indexes for fast query performance
 CREATE INDEX IF NOT EXISTS idx_certificates_user_id ON public.certificates(user_id);
+CREATE INDEX IF NOT EXISTS idx_certificates_issued_at ON public.certificates(issued_at DESC);
 CREATE INDEX IF NOT EXISTS idx_certificates_revoked ON public.certificates(revoked);
 CREATE INDEX IF NOT EXISTS idx_profiles_role ON public.profiles(role);
 
--- 3. Enable Row Level Security (RLS)
+-- 4. Enable Row Level Security (RLS)
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.certificates ENABLE ROW LEVEL SECURITY;
 
--- Helper function to check if caller is an admin
+-- Helper function to check if caller is an admin (Security Definer avoids recursive RLS)
 CREATE OR REPLACE FUNCTION public.is_admin()
 RETURNS BOOLEAN AS $$
 BEGIN
@@ -43,73 +50,41 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
--- 4. RLS Policies for Profiles
+-- 5. Profiles RLS Policies
 DROP POLICY IF EXISTS "Users can read own profile" ON public.profiles;
 CREATE POLICY "Users can read own profile"
   ON public.profiles
-  FOR SELECT
+  for select
+  to authenticated
   USING (auth.uid() = id);
 
-DROP POLICY IF EXISTS "Admins can read all profiles" ON public.profiles;
-CREATE POLICY "Admins can read all profiles"
+DROP POLICY IF EXISTS "Admins have full access to profiles" ON public.profiles;
+CREATE POLICY "Admins have full access to profiles"
   ON public.profiles
-  FOR SELECT
+  FOR ALL
+  TO authenticated
   USING (public.is_admin());
 
-DROP POLICY IF EXISTS "Admins can insert profiles" ON public.profiles;
-CREATE POLICY "Admins can insert profiles"
-  ON public.profiles
-  FOR INSERT
-  WITH CHECK (public.is_admin());
-
-DROP POLICY IF EXISTS "Admins can update profiles" ON public.profiles;
-CREATE POLICY "Admins can update profiles"
-  ON public.profiles
-  FOR UPDATE
-  USING (public.is_admin());
-
-DROP POLICY IF EXISTS "Admins can delete profiles" ON public.profiles;
-CREATE POLICY "Admins can delete profiles"
-  ON public.profiles
-  FOR DELETE
-  USING (public.is_admin());
-
--- 5. RLS Policies for Certificates
--- Member can read ONLY their own certificates.
-DROP POLICY IF EXISTS "Members can read own certificates" ON public.certificates;
-CREATE POLICY "Members can read own certificates"
+-- 6. Certificates RLS Policies
+-- Members can only read certificates issued to them
+DROP POLICY IF EXISTS "Members read own certificates" ON public.certificates;
+CREATE POLICY "Members read own certificates"
   ON public.certificates
   FOR SELECT
+  TO authenticated
   USING (auth.uid() = user_id);
 
--- Admins have full access
-DROP POLICY IF EXISTS "Admins can read all certificates" ON public.certificates;
-CREATE POLICY "Admins can read all certificates"
+-- Admins have full access (select, insert, update, delete)
+DROP POLICY IF EXISTS "Admins full access on certificates" ON public.certificates;
+CREATE POLICY "Admins full access on certificates"
   ON public.certificates
-  FOR SELECT
+  FOR ALL
+  TO authenticated
   USING (public.is_admin());
 
-DROP POLICY IF EXISTS "Admins can insert certificates" ON public.certificates;
-CREATE POLICY "Admins can insert certificates"
-  ON public.certificates
-  FOR INSERT
-  WITH CHECK (public.is_admin());
-
-DROP POLICY IF EXISTS "Admins can update certificates" ON public.certificates;
-CREATE POLICY "Admins can update certificates"
-  ON public.certificates
-  FOR UPDATE
-  USING (public.is_admin());
-
-DROP POLICY IF EXISTS "Admins can delete certificates" ON public.certificates;
-CREATE POLICY "Admins can delete certificates"
-  ON public.certificates
-  FOR DELETE
-  USING (public.is_admin());
-
--- 6. Public Verify Function (Section 4 of Project Plan)
--- Mark SECURITY DEFINER so anonymous public users can look up a certificate by ID,
--- returning only safe fields without listing the table or exposing user IDs.
+-- 7. Public Verification Function (RPC)
+-- Callable by anonymous public visitors (no login needed),
+-- returns only the holder's details and validity without exposing user_id or email
 CREATE OR REPLACE FUNCTION public.verify_certificate(cert_id TEXT)
 RETURNS TABLE (
   id TEXT,
@@ -133,14 +108,15 @@ BEGIN
     c.issued_at,
     c.revoked
   FROM public.certificates c
-  WHERE c.id = cert_id;
+  WHERE c.id = cert_id
+  LIMIT 1;
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
--- Grant execution to anon and authenticated roles
+-- Grant execution permissions
 GRANT EXECUTE ON FUNCTION public.verify_certificate(TEXT) TO anon, authenticated;
 
--- 7. Trigger to keep profiles in sync on auth sign-up
+-- 8. Auto-create Profile Trigger when a user is created in Auth
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -162,3 +138,11 @@ DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 CREATE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
+
+-- ============================================================
+-- 9. (Optional) Make yourself an Admin:
+-- After creating your account in Authentication -> Users,
+-- run this line with your email to grant yourself Admin rights:
+--
+-- UPDATE public.profiles SET role = 'admin' WHERE email = 'your-email@example.com';
+-- ============================================================
