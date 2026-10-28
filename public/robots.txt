@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /verify/
+Disallow: /login
+Disallow: /reset-password
+Disallow: /my-certificates
+Disallow: /admin
+
+Sitemap: https://www.docuverity.me/sitemap.xml

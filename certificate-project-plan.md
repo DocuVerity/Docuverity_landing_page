@@ -1,148 +1,259 @@
-# Project Plan: Certificate Generator + QR Verification Website
+# DocuVerity Website: Build Plan
 
-> Give this whole document to an AI coding assistant. Build exactly what is described. Keep it simple.
+> Hand this document to an AI coding assistant together with the current site code (`DocuVerity-main`) and `certificate-template.html`. Build exactly what is described.
 
-## 1. Goal
-A website with two types of logged-in users:
-- **Admin (the owner):** creates member accounts and certificates, manages everything.
-- **Member (intern / employee):** logs in with their own email + password and can view and download **only their own** certificate(s) as a PDF.
+## 1. Purpose
 
-Every certificate has a unique ID and a QR code. Scanning the QR opens a public page on the same website that says whether the certificate is valid and shows its details.
+A new, professional, mobile-friendly website for DocuVerity. The public site presents the CVS (claim verification system) and will be linked in funding and grant application forms, so it must look credible and load fast on any device. A small private area lets the admin issue certificates and lets certificate holders download their own.
 
-## 2. Tech Stack (do not change)
-- **Framework:** Next.js (App Router) with JavaScript or TypeScript
-- **Styling:** Tailwind CSS
-- **Database + Auth:** Supabase (Postgres + Supabase Auth, email/password)
-- **QR code:** `qrcode.react` (or `qrcode` npm package)
-- **PDF download:** `html2canvas` + `jspdf` (client-side). Output: A4 landscape.
-- **Hosting:** Vercel
+Two parts only:
+1. **Public site**: the existing marketing content, redesigned. No content changes.
+2. **Certificates**: one admin section (certificates only), a member download page, and a public verify page opened by QR code.
 
-## 3. Pages
+## 2. Ground Rules
+
+- **Content is frozen.** Every heading, paragraph, label, table cell, button text and list item stays exactly as in the current `src/main.jsx` (navigation, hero, capability strip, capabilities, workflow, performance table and note, extraction modes, use cases, contact panel, footer). Move it into one file, `src/content.ts`, copied verbatim. Do not reword, shorten, add or remove copy.
+- **Focus is the CVS.** The hero, workflow and capabilities sections lead the page. Nothing else competes with them.
+- **Code is clean.** No unnecessary comments. No commented-out code, no TODOs, no explanatory comments on obvious code. Names must explain themselves. Comment only where a non-obvious reason would otherwise be lost, and keep it to one line.
+- **Professional tone.** No placeholder text, lorem ipsum, demo data, emojis or decorative gimmicks anywhere in the shipped site.
+- **Plain wording on certificates and the verify page.** No technical or security jargon (nothing about encryption, cryptography, hashing, credentials or security) in anything the user sees. The message is simply: the certificate is valid, and here are the person's details.
+- **Mobile first.** Design for 360px wide first, then scale up.
+
+## 3. Tech Stack
+
+| Area | Choice |
+|---|---|
+| Framework | React 18 + Vite + TypeScript |
+| Styling | Tailwind CSS 3 with theme tokens in `tailwind.config.ts` |
+| Routing | `react-router-dom` |
+| Icons | `lucide-react` (as today) |
+| Database and auth | Supabase (Postgres, Auth, Row Level Security, one Edge Function) |
+| Supabase client | `@supabase/supabase-js` |
+| QR code | `qrcode.react` |
+| PDF download | `html2canvas` + `jspdf`, A4 landscape |
+| Lint / format | ESLint + Prettier |
+| Hosting | Vercel, with `vercel.json` rewriting every path to `index.html` so `/verify/<id>` opens directly from a QR scan |
+
+Fonts are self-hosted (`@fontsource/dm-sans`, `@fontsource/manrope`) instead of loaded from Google, for speed and privacy.
+
+## 4. Project Structure
+
+```
+src/
+  main.tsx
+  App.tsx                    routes
+  content.ts                 all public copy, verbatim
+  styles/index.css           Tailwind layers and a few global rules
+  lib/
+    supabase.ts
+    certificateId.ts
+    pdf.ts
+  components/
+    layout/                  Header, Footer, MobileNav, Container
+    site/                    Hero, WorkflowPanel, CapabilityStrip, Capabilities,
+                             Workflow, Performance, ExtractionModes, UseCases, Contact
+    certificates/            Certificate, CertificateCard, CertificateForm, CertificateTable
+    ui/                      Button, Card, SectionHeading, StatusBadge
+  pages/
+    Home.tsx
+    Login.tsx
+    ResetPassword.tsx
+    MyCertificates.tsx
+    Verify.tsx
+    admin/Certificates.tsx
+  auth/                      AuthProvider, ProtectedRoute
+supabase/
+  migrations/                tables, RLS, verify function
+  functions/issue-certificate/
+```
+
+## 5. Routes
+
 | Route | Access | Purpose |
 |---|---|---|
-| `/login` | public | Single login page for admin and members (email + password), with "Forgot password?" |
-| `/reset-password` | public | Set a new password via Supabase email link |
-| `/my-certificates` | member | List of the member's own certificates, each with View and Download PDF |
-| `/my-certificates/[id]` | member (owner only) | Preview own certificate + "Download PDF" button |
-| `/admin` | admin only | List all certificates (search, revoke, view, download) |
-| `/admin/members` | admin only | List members, create a new member, reset a member's password |
-| `/admin/new` | admin only | Form to create a certificate for a member |
-| `/admin/certificate/[id]` | admin only | Preview certificate + "Download PDF" button |
-| `/verify/[id]` | **public** | Shows Valid / Invalid / Revoked |
+| `/` | public | The marketing site |
+| `/verify/:id` | public | Shows whether a certificate is valid, with the holder's details (opened by QR scan) |
+| `/login` | public | Email + password, "Forgot password?" |
+| `/reset-password` | public | Set a new password |
+| `/my-certificates` | member | Own certificates only, view and download |
+| `/admin` | admin | **Certificates only** (the single admin section) |
 
-After login, redirect by role: admin goes to `/admin`, member goes to `/my-certificates`.
-Protect routes with middleware. A member must never be able to open `/admin/*`, and must never see another member's certificate (even by guessing the URL).
+The main navigation stays exactly as it is today. The only addition is a small "Login" link in the footer. After login, admin goes to `/admin` and members go to `/my-certificates`.
 
-## 4. Database
+## 6. Public Site: Design Specification
 
-### Table `profiles` (one row per user, linked to Supabase Auth)
-| Column | Type | Notes |
+Keep the existing brand (see section 7) and improve layout, spacing, hierarchy and polish. Sections appear in the current order with the current anchors (`#home`, `#capabilities`, `#workflow`, `#performance`, `#extraction`, `#use-cases`, `#contact`).
+
+**Overall**
+- Sticky header, 72px on desktop and 64px on mobile, with a thin bottom border and a subtle blur.
+- Consistent section rhythm: 96px vertical padding on desktop, 56px on mobile.
+- One content width (max 1160px) with 20px side gutters on mobile.
+- Subtle entrance animation on scroll (fade and 12px rise, once per element). Respect `prefers-reduced-motion`.
+- Hover and focus states on every interactive element; visible focus ring.
+
+**Hero** (dark `#061847` background, soft blue radial glow)
+- Desktop: two columns, copy left, workflow panel right.
+- Mobile: one column, copy first, panel below; headline about 36px; the two buttons stack full width.
+- Assurance items wrap in a tidy row (desktop) or stack (mobile).
+
+**Capability strip**: 4 columns on desktop, 2x2 on mobile, with thin dividers.
+
+**Capabilities**: 3-column card grid on desktop, 2 on tablet, 1 on mobile. Cards have an icon tile, title, text, and a gentle lift on hover.
+
+**Workflow**: 5 steps in a row with connecting line on desktop; vertical timeline on mobile (icon and step number on the left, text on the right).
+
+**Performance**: comparison table on desktop. Below 640px, convert each row into a stacked card (Measure as title, then "Manual verification" and "DocuVerity software-based verification" as labelled lines). No horizontal scrolling anywhere on the page. The tested-results note sits under it in its own panel.
+
+**Extraction modes**: two cards side by side on desktop, stacked on mobile.
+
+**Use cases**: 4 columns, 2 on tablet, 1 on mobile. The centred "Discuss your workflow" button stays below.
+
+**Contact**: one panel with the heading and the button; stacks on mobile with a full-width button.
+
+**Footer**: dark, three columns on desktop, stacked on mobile.
+
+**Mobile requirements for the whole site**
+- Tested at 360, 390, 430, 768, 1024 and 1440px widths.
+- Tap targets at least 44x44px; body text at least 16px on mobile for readable paragraphs.
+- Mobile menu is a full-width drawer under the header: closes on link tap, on Escape and on outside tap; locks body scroll while open; focus is trapped inside while open.
+- No layout shift: reserve image and icon sizes.
+
+## 7. Design Tokens (keep the current brand)
+
+Fonts: **Manrope** for headings and brand (weights 600 to 800, letter-spacing about -0.035em), **DM Sans** for body (400 to 700).
+
+| Token | Value | Use |
 |---|---|---|
-| `id` | uuid, primary key | Same as `auth.users.id` |
-| `full_name` | text | |
-| `email` | text | |
-| `role` | text | `'admin'` or `'member'` (default `'member'`) |
-| `created_at` | timestamptz | default `now()` |
+| `ink` | `#101B36` | main text |
+| `muted` | `#465571` | secondary text |
+| `line` | `#DCE5F5` | borders |
+| `soft` | `#F3F7FF` | light panels |
+| `brand` | `#082B78` | primary blue (logo tile) |
+| `brand-deep` | `#061847` | hero and footer background |
+| `brand-mid` | `#1749B5` | icons, links, eyebrows |
+| `accent` | `#2563EB` | primary button |
+| `accent-pale` | `#EAF1FF` | pale fills |
+| `navy` | `#0b1f38` | browser theme color |
+| `success` | `#16A34A` / `#E8F7EE` | valid certificate |
+| `warning` | `#B45309` / `#FEF3C7` | revoked certificate |
+| `danger` | `#B91C1C` / `#FEE2E2` | invalid certificate |
 
-The single admin account is created manually in Supabase and its profile `role` set to `'admin'`.
+Shape: buttons 8px radius, 13px to 14px text, weight 700; cards 12px radius, 1px `line` border, soft blue shadow (`0 12px 36px rgba(16,42,76,.07)`). The logo is the lucide `ShieldCheck` in a rounded square.
 
-### Table `certificates`
-| Column | Type | Notes |
-|---|---|---|
-| `id` | text, primary key | Public certificate ID, e.g. `CERT-2026-A7K9Q2` (random, not sequential) |
-| `user_id` | uuid | Foreign key to `profiles.id` (the owner) |
-| `name` | text | Name printed on the certificate (copied from the profile, editable) |
-| `role` | text | e.g. "Web Developer Intern" |
-| `type` | text | e.g. "Completion", "Appreciation", "Internship" |
-| `start_date` | date | optional |
-| `end_date` | date | optional |
-| `issued_at` | timestamptz | default `now()` |
-| `revoked` | boolean | default `false` |
+## 8. Certificates
 
-### Row Level Security
-- **Admin:** full access to both tables.
-- **Member:** can read their own profile, and can read only `certificates` where `user_id = auth.uid()`. No insert/update/delete.
-- **Public verify:** do the lookup by id through a server-side route using the service role key, returning only the safe fields (name, role, type, dates, issued date, revoked). The public must not be able to list the table.
+### 8.1 Certificate design
+Use `certificate-template.html` as the exact visual reference: A4 landscape (297mm x 210mm), dark `#061847` side band with the shield logo and "DocuVerity", white page, Manrope and DM Sans, blue accent.
 
-## 5. ID Generation
-Format: `CERT-<YEAR>-<6 random uppercase letters/digits>`. Generate on the server when creating. Check that it is unique (retry on collision).
+The certificate contains only: the title ("Certificate of <type>"), "This certificate is proudly presented to", the recipient's name, one sentence with role and dates, the signer name and title, the QR code with the certificate ID and the words "Scan to verify". Nothing else. No badges, seals, security wording, technical terms or extra labels.
 
-## 6. Admin: Create Member (`/admin/members`)
-1. Form: Full name, Email, Temporary password (or "generate for me").
-2. A server route calls Supabase Admin API (service role key) `auth.admin.createUser` with the email and password, with email already confirmed, then inserts the `profiles` row with role `'member'`.
-3. Admin copies the login details (site link, email, temp password) to share with the person.
-4. Admin can reset a member's password from the same page.
-5. Members can change their password themselves using "Forgot password?" on the login page.
+Build it as `<Certificate />` with props: name, role, type, startDate, endDate, id, signerName, signerTitle. Signer name and title live in `src/lib/certificateConfig.ts`. The QR code (`qrcode.react`, level H, `#082B78` on white) encodes `${VITE_SITE_URL}/verify/${id}`.
 
-## 7. Admin: Create Certificate (`/admin/new`)
-1. Form fields: Member (dropdown of existing members, with a "Create new member" shortcut), Name on certificate (prefilled from member), Role (required), Type (dropdown), Start date, End date.
-2. On submit: generate ID, insert into DB with the member's `user_id`, redirect to `/admin/certificate/[id]`.
-3. The certificate is now instantly visible in that member's `/my-certificates` page.
+Animation (screen only): the page fades and scales in, then the title, accent line, name, description and footer rise in one after another (about 1 second in total), and the side band's thin circles drift slowly. All animation is switched off for printing and for PDF capture (add a `static` class during capture), and for visitors who prefer reduced motion.
 
-## 8. Member Experience (`/my-certificates`)
-- Simple page: greeting with their name, then cards for each of their certificates (role, type, issued date, status).
-- Each card has "View" and "Download PDF".
-- If the certificate is revoked, show "Revoked" and disable the download.
-- If they have none yet, show "No certificates issued yet."
-- Logout button.
+### 8.2 Admin: one page, certificates only (`/admin`)
+- Table of all certificates: ID, recipient, role, type, issued date, status.
+- Search by name, email or ID.
+- **Issue certificate** button opens a form: recipient full name, recipient email, role, type (dropdown: Completion, Internship, Appreciation, Employment), start date, end date.
+  - If no account exists for that email, the `issue-certificate` Edge Function creates one with a generated temporary password and shows it once for the admin to share. If one exists, the certificate is attached to it.
+- Row actions: View, Download PDF, Copy verify link, Revoke / Restore.
+- On mobile, table rows become cards. The Issue form opens as a full-screen sheet.
+- No other admin pages, menus or settings.
 
-## 9. Certificate Template
-- Use the provided `certificate-template.html` as the visual design (navy + gold, A4 landscape 297mm x 210mm, fonts: Playfair Display, Great Vibes, Cormorant Garamond, Montserrat).
-- Convert it into a React component `<Certificate data={...} />` that receives name, role, type, dates, id, and signer name from props. Admin and member pages use the same component.
-- The QR code encodes: `${NEXT_PUBLIC_SITE_URL}/verify/${id}`
-- Show the certificate ID as text under the QR code.
-- Keep org name, signer name and signer title configurable in one config file (`config.js`).
+### 8.3 Member page (`/my-certificates`)
+- Shows only the logged-in person's certificates as cards: role, type, issued date, status, with "View" and "Download PDF".
+- Revoked certificates show "Revoked" and cannot be downloaded.
+- Empty state: "No certificates issued yet."
+- Preview scales to fit the screen on mobile; the PDF is always generated at full A4 size.
 
-## 10. PDF Download (used by admin and member)
-- A button "Download PDF" captures the certificate element with `html2canvas` (scale 2-3 for sharpness) and saves it with `jsPDF` as A4 landscape.
-- Filename: `<Name>-<ID>.pdf`.
-- Make sure web fonts are loaded before capture.
+### 8.4 Public verify page (`/verify/:id`)
+Reference: `verify-page-preview.html`. No login. Dark DocuVerity header, then one card. It answers a single question: is this certificate valid, and whose is it.
+- **Valid:** green circle with a check mark, the heading "Valid Certificate", then these rows only: Name, Role, Type, Period, Issued, Certificate ID.
+- **Revoked:** amber, "Certificate Revoked", "This certificate is no longer valid.", and the same rows.
+- **Not found:** red, "Certificate Not Found", "No record matches this certificate.", no rows.
+- A single "Go to docuverity.me" link below the card. No explanations, security wording, technical terms or extra text anywhere on the page.
+- `noindex`, and it must read well at 360px (rows stack label above value on small screens).
 
-## 11. Verify Page (`/verify/[id]`)
-Public page, mobile-friendly (people scan with phones). No login needed. Server-side lookup by id.
-- **Found, not revoked:** big green check, "Valid Certificate", then name, role, type, dates, issued date, certificate ID.
-- **Found, revoked:** red/orange warning, "This certificate has been revoked."
-- **Not found:** red cross, "Invalid certificate. No record found."
-- Do not show any other data. Add `noindex` meta tag.
+Animation: the card rises in; the status circle pops in and the check mark draws itself, with a soft pulse ring on the valid state; the heading and each row then fade up one after another. Total under about 1.2 seconds. Reduced-motion visitors see everything instantly.
 
-## 12. Admin List (`/admin`)
-- Table: ID, member name, role, type, issued date, status.
-- Search by name or ID.
-- Actions per row: View/Download, Revoke / Un-revoke, Copy verify link.
+### 8.5 PDF
+`html2canvas` at scale 2 to 3 then `jsPDF` A4 landscape, file name `<Name>-<ID>.pdf`. Wait for `document.fonts.ready` first. Render the certificate off-screen at full size for capture so phones produce the same PDF as desktops.
 
-## 13. Environment Variables
+## 9. Supabase
+
+### 9.1 Tables
+**`profiles`**: `id uuid` (primary key, equals `auth.users.id`), `full_name text`, `email text`, `role text` (`'admin'` or `'member'`, default `'member'`), `created_at timestamptz`.
+
+**`certificates`**: `id text` (primary key, `CERT-<YEAR>-<6 random A-Z0-9>` generated with `crypto.getRandomValues`), `user_id uuid` (references `profiles.id`), `name text`, `role text`, `type text`, `start_date date`, `end_date date`, `issued_at timestamptz default now()`, `revoked boolean default false`.
+
+The single admin is created manually in Supabase and given `role = 'admin'`.
+
+### 9.2 Row Level Security (on for both tables)
+- Admin: full access.
+- Member: read own profile; read only certificates where `user_id = auth.uid()`; no writes.
+- Anonymous: no direct access to either table.
+
+### 9.3 Public verification
+A `security definer` function `verify_certificate(cert_id text)`, callable by `anon`, returns only name, role, type, start_date, end_date, issued_at and revoked. It never returns `user_id` or email, and the public can never list certificates.
+
+### 9.4 Edge Function `issue-certificate`
+Runs with the service-role key (kept only in function secrets). It first confirms the caller is an admin, then creates or finds the user, inserts the `profiles` row if new, generates a unique certificate ID (retrying on collision), inserts the certificate, and returns the ID and any temporary password.
+
+### 9.5 Auth
+Email and password only; public sign-up disabled; password reset by email with redirect URLs set to the live domain.
+
+## 10. Environment Variables
 ```
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_ROLE_KEY=      # server only, never exposed to the browser
-NEXT_PUBLIC_SITE_URL=https://yourdomain.com
+VITE_SUPABASE_URL=
+VITE_SUPABASE_ANON_KEY=
+VITE_SITE_URL=https://www.docuverity.me
 ```
+The service-role key exists only as a Supabase function secret, never in frontend code or the repository.
 
-## 14. Build Order (do step by step, test each)
-1. Create Next.js + Tailwind project, connect Supabase.
-2. Create `profiles` and `certificates` tables and security rules.
-3. Login page, role-based redirect, route protection (middleware).
-4. Admin: create member (server route using service role key).
-5. Admin: create-certificate form and ID generation.
-6. Certificate component (from the template) with QR code.
-7. PDF download.
-8. Member page `/my-certificates` showing only their own certificates.
-9. Public verify page.
-10. Admin list with search and revoke.
-11. Forgot/reset password flow.
-12. Deploy to Vercel, add env vars, connect custom domain, set `NEXT_PUBLIC_SITE_URL`, set Supabase auth redirect URLs to the live domain.
-13. Test everything (see checklist).
+## 11. Quality Requirements
 
-## 15. Out of Scope (do NOT build now)
-Multiple admins, payments, email sending of certificates, bulk CSV upload, multiple templates, public sign-up (only the admin creates accounts).
+**Performance**: Lighthouse mobile score of 90 or higher for Performance, Accessibility, Best Practices and SEO on `/`. Self-hosted fonts with `font-display: swap`, lazy-load the certificate and PDF libraries (only on certificate pages), no large images.
 
-## 16. Acceptance Checklist
-- [ ] Only the admin can create members and certificates
-- [ ] A member can log in with their own credentials and see/download only their own certificates
-- [ ] A member cannot open `/admin/*` or another member's certificate (test by changing the URL)
-- [ ] Every certificate has a unique, hard-to-guess ID
-- [ ] PDF is A4 landscape and looks like the template
-- [ ] The QR code opens `/verify/<id>` on the live domain
-- [ ] Verify page works on mobile without login
-- [ ] Revoked and invalid IDs show the correct message, and a revoked certificate cannot be downloaded by the member
-- [ ] Forgot-password email works
+**Accessibility**: semantic landmarks, one `h1` per page, labelled form fields with visible errors, colour contrast AA, keyboard navigable, tables with proper headers.
+
+**SEO and sharing**: unique title and meta description (use the existing title and description text), canonical URL, Open Graph and Twitter tags with a simple branded share image, favicon set, `robots.txt`, `sitemap.xml` listing `/` only. `noindex` on every route except `/`.
+
+**Security**: HTTPS only, security headers via `vercel.json` (CSP, X-Content-Type-Options, Referrer-Policy, frame-ancestors none), RLS verified with a member account, no secrets in the repository.
+
+**Code**: TypeScript strict mode, ESLint and Prettier passing, no unused code, no unnecessary comments.
+
+## 12. Build Order
+
+1. Scaffold Vite + React + TypeScript + Tailwind, tokens, self-hosted fonts, routing, `vercel.json`.
+2. Move all copy verbatim into `content.ts`; diff it against the old `main.jsx` to confirm nothing changed.
+3. Header, mobile drawer, footer.
+4. Build the public sections in order (hero, strip, capabilities, workflow, performance, extraction, use cases, contact), checking each at 360px and 1440px.
+5. Polish: spacing, motion, hover and focus states, SEO tags, share image, favicon.
+6. Supabase: tables, RLS, `verify_certificate`, admin user.
+7. Login, session, `ProtectedRoute`, password reset.
+8. `<Certificate />` with QR, PDF export.
+9. Edge Function and the admin Certificates page.
+10. Member page and public verify page.
+11. Run the quality checks in section 11 and the checklist below.
+12. Deploy to Vercel, set environment variables, set Supabase auth redirect URLs to `https://www.docuverity.me`.
+
+## 13. Acceptance Checklist
+
+- [ ] Public copy matches the old site word for word (diff of `content.ts` against `main.jsx` is clean)
+- [ ] No horizontal scroll at 360px on any page
+- [ ] Mobile menu, comparison cards, workflow timeline and admin cards all work on a phone
+- [ ] Lighthouse mobile 90+ on all four categories for `/`
+- [ ] Admin area contains certificates only
+- [ ] A member sees and downloads only their own certificates (tested with two accounts and by editing URLs)
+- [ ] The public cannot read the tables, only look up one ID through `verify_certificate`
+- [ ] Scanning the QR code on a phone opens `/verify/<id>` and shows the correct status; opening that URL directly does not 404
+- [ ] Revoked certificate shows as revoked and cannot be downloaded
+- [ ] PDF is A4 landscape and matches the template, from both desktop and phone, with no animation artefacts
+- [ ] Certificate and verify page show no technical or security wording, only the details listed in 8.1 and 8.4
+- [ ] Animations play smoothly on a mid-range phone and are disabled for reduced-motion users
+- [ ] No service-role key in the frontend or repository
+- [ ] No unnecessary comments, commented-out code or TODOs anywhere
+
+## 14. Out of Scope
+
+Rewriting or adding marketing copy, a blog, multiple admin pages or roles, public sign-up, bulk certificate upload, certificate emailing, payment features, analytics dashboards.
