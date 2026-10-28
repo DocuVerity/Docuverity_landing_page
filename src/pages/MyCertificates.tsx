@@ -151,6 +151,8 @@ export const MyCertificates: React.FC = () => {
                       type={cert.type}
                       startDate={cert.start_date}
                       endDate={cert.end_date}
+                      signerName={cert.issuer_name}
+                      signerTitle={cert.issuer_title}
                       staticCapture={true}
                     />
                   </div>
@@ -209,6 +211,8 @@ export const MyCertificates: React.FC = () => {
                 type={activePreview.type}
                 startDate={activePreview.start_date}
                 endDate={activePreview.end_date}
+                signerName={activePreview.issuer_name}
+                signerTitle={activePreview.issuer_title}
               />
             </div>
           </div>

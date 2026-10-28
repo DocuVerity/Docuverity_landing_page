@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { X, PlusCircle, Loader2 } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X, PlusCircle, Loader2, UserCheck } from 'lucide-react';
 import { Button } from '../ui/Button';
 
 export interface IssueCertificatePayload {
@@ -9,18 +9,27 @@ export interface IssueCertificatePayload {
   type: string;
   startDate: string;
   endDate: string;
+  issuerName: string;
+  issuerTitle: string;
+  issuerEmail: string;
 }
 
 export interface CertificateFormProps {
   isOpen: boolean;
   onClose: () => void;
   onSubmit: (data: IssueCertificatePayload) => Promise<void>;
+  initialIssuerName?: string;
+  initialIssuerTitle?: string;
+  initialIssuerEmail?: string;
 }
 
 export const CertificateForm: React.FC<CertificateFormProps> = ({
   isOpen,
   onClose,
   onSubmit,
+  initialIssuerName = '',
+  initialIssuerTitle = 'Director',
+  initialIssuerEmail = '',
 }) => {
   const [name, setName] = useState('');
   const [recipientEmail, setRecipientEmail] = useState('');
@@ -28,8 +37,20 @@ export const CertificateForm: React.FC<CertificateFormProps> = ({
   const [type, setType] = useState('Completion');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
+
+  // Issuer details
+  const [issuerName, setIssuerName] = useState(initialIssuerName);
+  const [issuerTitle, setIssuerTitle] = useState(initialIssuerTitle);
+  const [issuerEmail, setIssuerEmail] = useState(initialIssuerEmail);
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (initialIssuerName) setIssuerName(initialIssuerName);
+    if (initialIssuerTitle) setIssuerTitle(initialIssuerTitle);
+    if (initialIssuerEmail) setIssuerEmail(initialIssuerEmail);
+  }, [initialIssuerName, initialIssuerTitle, initialIssuerEmail]);
 
   if (!isOpen) return null;
 
@@ -49,6 +70,14 @@ export const CertificateForm: React.FC<CertificateFormProps> = ({
       setError('Role is required.');
       return;
     }
+    if (!issuerName.trim()) {
+      setError('Issuer name is required.');
+      return;
+    }
+    if (!issuerTitle.trim()) {
+      setError('Issuer position/title is required.');
+      return;
+    }
 
     setIsSubmitting(true);
     try {
@@ -59,6 +88,9 @@ export const CertificateForm: React.FC<CertificateFormProps> = ({
         type,
         startDate,
         endDate,
+        issuerName: issuerName.trim(),
+        issuerTitle: issuerTitle.trim(),
+        issuerEmail: issuerEmail.trim(),
       });
       // reset form
       setName('');
@@ -90,7 +122,7 @@ export const CertificateForm: React.FC<CertificateFormProps> = ({
               Issue Certificate
             </h2>
             <p className="text-xs text-muted mt-0.5">
-              Enter recipient and programme details to generate an official certificate.
+              Enter recipient, programme, and authorized issuer details.
             </p>
           </div>
           <button
@@ -102,94 +134,151 @@ export const CertificateForm: React.FC<CertificateFormProps> = ({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-5 sm:p-6 overflow-y-auto flex-1 space-y-4 text-xs">
+        <form onSubmit={handleSubmit} className="p-5 sm:p-6 overflow-y-auto flex-1 space-y-5 text-xs">
           {error && (
             <div className="p-3 bg-danger-pale border border-[#FECDD3] text-danger rounded-[8px] font-medium">
               {error}
             </div>
           )}
 
-          <div>
-            <label className="block font-bold text-ink uppercase tracking-wider mb-1.5">
-              Recipient Full Name *
-            </label>
-            <input
-              type="text"
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Alex M. Johnson"
-              className="w-full px-3.5 py-2.5 text-sm border border-line rounded-[8px] focus:outline-none focus:ring-2 focus:ring-accent"
-            />
-          </div>
+          {/* Section 1: Recipient Information */}
+          <div className="space-y-3.5">
+            <span className="text-[11px] font-heading font-extrabold text-brand-mid uppercase tracking-wider block border-b border-line pb-1">
+              Recipient & Credential Details
+            </span>
 
-          <div>
-            <label className="block font-bold text-ink uppercase tracking-wider mb-1.5">
-              Recipient Email Address *
-            </label>
-            <input
-              type="email"
-              required
-              value={recipientEmail}
-              onChange={(e) => setRecipientEmail(e.target.value)}
-              placeholder="recipient@example.com"
-              className="w-full px-3.5 py-2.5 text-sm border border-line rounded-[8px] focus:outline-none focus:ring-2 focus:ring-accent"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block font-bold text-ink uppercase tracking-wider mb-1.5">
-                Role / Title *
+                Recipient Full Name *
               </label>
               <input
                 type="text"
                 required
-                value={role}
-                onChange={(e) => setRole(e.target.value)}
-                placeholder="e.g. Verification Engineer Intern"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="e.g. Alex M. Johnson"
                 className="w-full px-3.5 py-2.5 text-sm border border-line rounded-[8px] focus:outline-none focus:ring-2 focus:ring-accent"
               />
             </div>
 
             <div>
               <label className="block font-bold text-ink uppercase tracking-wider mb-1.5">
-                Certificate Type *
-              </label>
-              <select
-                value={type}
-                onChange={(e) => setType(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm border border-line rounded-[8px] focus:outline-none focus:ring-2 focus:ring-accent bg-white"
-              >
-                <option value="Completion">Completion</option>
-                <option value="Internship">Internship</option>
-                <option value="Appreciation">Appreciation</option>
-                <option value="Employment">Employment</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block font-bold text-ink uppercase tracking-wider mb-1.5">
-                Start Date (Optional)
+                Recipient Email Address *
               </label>
               <input
-                type="date"
-                value={startDate}
-                onChange={(e) => setStartDate(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm border border-line rounded-[8px] focus:outline-none focus:ring-2 focus:ring-accent bg-white"
+                type="email"
+                required
+                value={recipientEmail}
+                onChange={(e) => setRecipientEmail(e.target.value)}
+                placeholder="recipient@example.com"
+                className="w-full px-3.5 py-2.5 text-sm border border-line rounded-[8px] focus:outline-none focus:ring-2 focus:ring-accent"
               />
             </div>
 
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block font-bold text-ink uppercase tracking-wider mb-1.5">
+                  Role / Title *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={role}
+                  onChange={(e) => setRole(e.target.value)}
+                  placeholder="e.g. Verification Engineer Intern"
+                  className="w-full px-3.5 py-2.5 text-sm border border-line rounded-[8px] focus:outline-none focus:ring-2 focus:ring-accent"
+                />
+              </div>
+
+              <div>
+                <label className="block font-bold text-ink uppercase tracking-wider mb-1.5">
+                  Certificate Type *
+                </label>
+                <select
+                  value={type}
+                  onChange={(e) => setType(e.target.value)}
+                  className="w-full px-3.5 py-2.5 text-sm border border-line rounded-[8px] focus:outline-none focus:ring-2 focus:ring-accent bg-white"
+                >
+                  <option value="Completion">Completion</option>
+                  <option value="Internship">Internship</option>
+                  <option value="Appreciation">Appreciation</option>
+                  <option value="Employment">Employment</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block font-bold text-ink uppercase tracking-wider mb-1.5">
+                  Start Date (Optional)
+                </label>
+                <input
+                  type="date"
+                  value={startDate}
+                  onChange={(e) => setStartDate(e.target.value)}
+                  className="w-full px-3.5 py-2.5 text-sm border border-line rounded-[8px] focus:outline-none focus:ring-2 focus:ring-accent bg-white"
+                />
+              </div>
+
+              <div>
+                <label className="block font-bold text-ink uppercase tracking-wider mb-1.5">
+                  End Date (Optional)
+                </label>
+                <input
+                  type="date"
+                  value={endDate}
+                  onChange={(e) => setEndDate(e.target.value)}
+                  className="w-full px-3.5 py-2.5 text-sm border border-line rounded-[8px] focus:outline-none focus:ring-2 focus:ring-accent bg-white"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Section 2: Authorized Issuer Details */}
+          <div className="space-y-3.5 pt-2">
+            <span className="text-[11px] font-heading font-extrabold text-brand-mid uppercase tracking-wider flex items-center gap-1.5 border-b border-line pb-1">
+              <UserCheck size={14} /> Authorized Signatory / Issuer
+            </span>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block font-bold text-ink uppercase tracking-wider mb-1.5">
+                  Issuer Name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={issuerName}
+                  onChange={(e) => setIssuerName(e.target.value)}
+                  placeholder="e.g. Zain Fatakdawala"
+                  className="w-full px-3.5 py-2.5 text-sm border border-line rounded-[8px] focus:outline-none focus:ring-2 focus:ring-accent bg-white"
+                />
+              </div>
+
+              <div>
+                <label className="block font-bold text-ink uppercase tracking-wider mb-1.5">
+                  Issuer Position / Title *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={issuerTitle}
+                  onChange={(e) => setIssuerTitle(e.target.value)}
+                  placeholder="e.g. Director of Operations"
+                  className="w-full px-3.5 py-2.5 text-sm border border-line rounded-[8px] focus:outline-none focus:ring-2 focus:ring-accent bg-white"
+                />
+              </div>
+            </div>
+
             <div>
               <label className="block font-bold text-ink uppercase tracking-wider mb-1.5">
-                End Date (Optional)
+                Issuer Email (Optional)
               </label>
               <input
-                type="date"
-                value={endDate}
-                onChange={(e) => setEndDate(e.target.value)}
+                type="email"
+                value={issuerEmail}
+                onChange={(e) => setIssuerEmail(e.target.value)}
+                placeholder="issuer@example.com"
                 className="w-full px-3.5 py-2.5 text-sm border border-line rounded-[8px] focus:outline-none focus:ring-2 focus:ring-accent bg-white"
               />
             </div>

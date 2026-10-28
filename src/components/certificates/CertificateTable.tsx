@@ -14,6 +14,9 @@ export interface AdminCertificateRow {
   end_date?: string;
   issued_at: string;
   revoked: boolean;
+  issuer_name?: string;
+  issuer_title?: string;
+  issuer_email?: string;
 }
 
 export interface CertificateTableProps {
@@ -72,7 +75,14 @@ export const CertificateTable: React.FC<CertificateTableProps> = ({
                   </td>
                   <td className="py-3.5 px-5 text-muted">{cert.role}</td>
                   <td className="py-3.5 px-5 font-medium">{cert.type}</td>
-                  <td className="py-3.5 px-5 text-muted">{formattedDate}</td>
+                  <td className="py-3.5 px-5 text-muted">
+                    <div>{formattedDate}</div>
+                    {cert.issuer_name && (
+                      <div className="text-[11px] text-ink font-semibold mt-0.5">
+                        By: {cert.issuer_name}
+                      </div>
+                    )}
+                  </td>
                   <td className="py-3.5 px-5">
                     <StatusBadge status={cert.revoked ? 'revoked' : 'valid'} />
                   </td>
@@ -158,6 +168,11 @@ export const CertificateTable: React.FC<CertificateTableProps> = ({
                 <p>
                   <span className="font-semibold text-ink">Issued:</span> {formattedDate}
                 </p>
+                {cert.issuer_name && (
+                  <p>
+                    <span className="font-semibold text-ink">Issued by:</span> {cert.issuer_name} {cert.issuer_title ? `(${cert.issuer_title})` : ''}
+                  </p>
+                )}
               </div>
 
               <div className="grid grid-cols-2 gap-2 pt-2 border-t border-line/60">

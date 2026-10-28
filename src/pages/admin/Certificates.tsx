@@ -22,7 +22,7 @@ import { generateCertificateId } from '../../lib/certificateId';
 import { downloadCertificatePdf } from '../../lib/pdf';
 
 export const AdminCertificates: React.FC = () => {
-  const { user, signOut } = useAuth();
+  const { user, profile, signOut } = useAuth();
   const navigate = useNavigate();
 
   const [certificates, setCertificates] = useState<AdminCertificateRow[]>([]);
@@ -100,20 +100,32 @@ export const AdminCertificates: React.FC = () => {
       recipientUserId = existingProfile.id;
     }
 
-    const { error: insertError } = await supabase.from('certificates').insert([
-      {
-        id: certId,
-        user_id: recipientUserId,
-        name: payload.name,
-        role: payload.role,
-        type: payload.type,
-        start_date: payload.startDate || null,
-        end_date: payload.endDate || null,
-        revoked: false,
-      },
-    ]);
+    const certData = {
+      id: certId,
+      user_id: recipientUserId,
+      name: payload.name,
+      role: payload.role,
+      type: payload.type,
+      start_date: payload.startDate || null,
+      end_date: payload.endDate || null,
+      issuer_name: payload.issuerName || profile?.full_name || 'Authorized Signatory',
+      issuer_title: payload.issuerTitle || 'Director',
+      issuer_email: payload.issuerEmail || user?.email || null,
+      revoked: false,
+    };
 
-    if (insertError) throw insertError;
+    try {
+      const { error: insertError } = await supabase.from('certificates').insert([certData]);
+      if (insertError) throw insertError;
+    } catch {
+      // Fallback if issuer columns have not yet been migrated in user's Supabase database
+      const { id, user_id, name, role, type, start_date, end_date, revoked } = certData;
+      const { error: retryError } = await supabase.from('certificates').insert([
+        { id, user_id, name, role, type, start_date, end_date, revoked }
+      ]);
+      if (retryError) throw retryError;
+    }
+
     await fetchCertificates();
   };
 
@@ -347,6 +359,8 @@ export const AdminCertificates: React.FC = () => {
                 type={cert.type}
                 startDate={cert.start_date}
                 endDate={cert.end_date}
+                signerName={cert.issuer_name}
+                signerTitle={cert.issuer_title}
                 staticCapture={true}
               />
             </div>
@@ -364,6 +378,9 @@ export const AdminCertificates: React.FC = () => {
         isOpen={isFormOpen}
         onClose={() => setIsFormOpen(false)}
         onSubmit={handleIssueCertificate}
+        initialIssuerName={profile?.full_name || ''}
+        initialIssuerTitle="Director"
+        initialIssuerEmail={user?.email || ''}
       />
 
       {/* Preview Modal */}
@@ -407,6 +424,8 @@ export const AdminCertificates: React.FC = () => {
                 type={activePreview.type}
                 startDate={activePreview.start_date}
                 endDate={activePreview.end_date}
+                signerName={activePreview.issuer_name}
+                signerTitle={activePreview.issuer_title}
               />
             </div>
           </div>

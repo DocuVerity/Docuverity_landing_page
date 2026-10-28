@@ -1,6 +1,6 @@
 export const certificateConfig = {
-  signerName: 'Harsh Doshi',
-  signerTitle: 'Director of Verification Systems',
+  signerName: 'Authorized Signatory',
+  signerTitle: 'Director',
   organization: 'DocuVerity',
   department: 'Automotive Verification Platform',
 };

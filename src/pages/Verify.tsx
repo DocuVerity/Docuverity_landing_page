@@ -13,6 +13,8 @@ interface VerifiedCertificate {
   end_date?: string;
   issued_at: string;
   revoked: boolean;
+  issuer_name?: string;
+  issuer_title?: string;
 }
 
 export const Verify: React.FC = () => {
@@ -67,7 +69,7 @@ export const Verify: React.FC = () => {
       try {
         const { data, error } = await supabase
           .from('certificates')
-          .select('name, role, type, start_date, end_date, issued_at, revoked')
+          .select('*')
           .eq('id', id.trim())
           .maybeSingle();
 
@@ -233,6 +235,15 @@ export const Verify: React.FC = () => {
                       {formatDate(certificate.issued_at)}
                     </span>
                   </div>
+
+                  {certificate.issuer_name && (
+                    <div className="py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                      <span className="text-muted font-semibold">Issued By</span>
+                      <span className="text-ink font-medium sm:text-right">
+                        {certificate.issuer_name} {certificate.issuer_title ? `(${certificate.issuer_title})` : ''}
+                      </span>
+                    </div>
+                  )}
 
                   <div className="py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
                     <span className="text-muted font-semibold">Certificate ID</span>

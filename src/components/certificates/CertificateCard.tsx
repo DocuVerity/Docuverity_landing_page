@@ -13,6 +13,8 @@ export interface CertificateData {
   end_date?: string;
   issued_at: string;
   revoked: boolean;
+  issuer_name?: string;
+  issuer_title?: string;
 }
 
 export interface CertificateCardProps {
