@@ -145,3 +145,37 @@ DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 CREATE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
+
+-- 9. Employees & Interns Team Directory
+CREATE TABLE IF NOT EXISTS public.team_members (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  full_name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  phone TEXT,
+  role TEXT NOT NULL,
+  department TEXT NOT NULL DEFAULT 'Engineering',
+  type TEXT NOT NULL DEFAULT 'Intern' CHECK (type IN ('Intern', 'Full-time', 'Part-time', 'Contractor')),
+  status TEXT NOT NULL DEFAULT 'Active' CHECK (status IN ('Active', 'Completed', 'Upcoming')),
+  start_date DATE,
+  end_date DATE,
+  location TEXT DEFAULT 'Remote',
+  mentor TEXT,
+  notes TEXT,
+  stipend TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now()),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
+);
+
+CREATE INDEX IF NOT EXISTS idx_team_members_email ON public.team_members(email);
+CREATE INDEX IF NOT EXISTS idx_team_members_status ON public.team_members(status);
+CREATE INDEX IF NOT EXISTS idx_team_members_type ON public.team_members(type);
+
+ALTER TABLE public.team_members ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Admins full access on team_members" ON public.team_members;
+CREATE POLICY "Admins full access on team_members"
+  ON public.team_members
+  FOR ALL
+  TO authenticated
+  USING (public.is_admin());
+

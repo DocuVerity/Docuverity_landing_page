@@ -9,6 +9,8 @@ import {
   Download,
   AlertCircle,
   KeyRound,
+  Award,
+  Users,
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../auth/AuthProvider';
@@ -20,11 +22,21 @@ import { CertificateForm, IssueCertificatePayload } from '../../components/certi
 import { Certificate } from '../../components/certificates/Certificate';
 import { generateCertificateId } from '../../lib/certificateId';
 import { downloadCertificatePdf } from '../../lib/pdf';
+import { TeamMember } from '../../types/team';
+import { fetchTeamMembers, saveTeamMember, deleteTeamMember } from '../../lib/teamService';
+import { TeamDirectory } from '../../components/team/TeamDirectory';
+import { TeamMemberFormModal } from '../../components/team/TeamMemberFormModal';
+import { TeamMemberDetailModal } from '../../components/team/TeamMemberDetailModal';
+import { AdminControlsOverview } from '../../components/team/AdminControlsOverview';
 
 export const AdminCertificates: React.FC = () => {
   const { user, profile, signOut } = useAuth();
   const navigate = useNavigate();
 
+  // Active top-level tab
+  const [activeTab, setActiveTab] = useState<'certificates' | 'team' | 'controls'>('certificates');
+
+  // Certificate state
   const [certificates, setCertificates] = useState<AdminCertificateRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
@@ -43,6 +55,30 @@ export const AdminCertificates: React.FC = () => {
     tempPass: string;
   } | null>(null);
 
+  // Team & Interns state
+  const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
+  const [isMemberFormOpen, setIsMemberFormOpen] = useState(false);
+  const [editingMember, setEditingMember] = useState<TeamMember | null>(null);
+  const [activeDetailMember, setActiveDetailMember] = useState<TeamMember | null>(null);
+
+  // Prefill recipient when issuing certificate from team roster
+  const [certPrefill, setCertPrefill] = useState<{
+    name?: string;
+    email?: string;
+    role?: string;
+    startDate?: string;
+    endDate?: string;
+  }>({});
+
+  const loadTeam = async (certsList: AdminCertificateRow[]) => {
+    try {
+      const members = await fetchTeamMembers(certsList);
+      setTeamMembers(members);
+    } catch (err) {
+      console.error('Failed to load team roster', err);
+    }
+  };
+
   const fetchCertificates = async () => {
     setLoading(true);
     try {
@@ -52,7 +88,9 @@ export const AdminCertificates: React.FC = () => {
         .order('issued_at', { ascending: false });
 
       if (error) throw error;
-      setCertificates((data as AdminCertificateRow[]) || []);
+      const certList = (data as AdminCertificateRow[]) || [];
+      setCertificates(certList);
+      await loadTeam(certList);
     } catch (err) {
       console.error('Failed to load certificates', err);
     } finally {
@@ -121,7 +159,7 @@ export const AdminCertificates: React.FC = () => {
       // Fallback if issuer columns have not yet been migrated in user's Supabase database
       const { id, user_id, name, role, type, start_date, end_date, revoked } = certData;
       const { error: retryError } = await supabase.from('certificates').insert([
-        { id, user_id, name, role, type, start_date, end_date, revoked }
+        { id, user_id, name, role, type, start_date, end_date, revoked },
       ]);
       if (retryError) throw retryError;
     }
@@ -150,6 +188,7 @@ export const AdminCertificates: React.FC = () => {
       setCertificates((prev) =>
         prev.map((c) => (c.id === cert.id ? { ...c, revoked: data.revoked } : c))
       );
+      await loadTeam(certificates);
     } catch (err) {
       alert('Failed to update certificate status: ' + (err as Error).message);
     } finally {
@@ -176,6 +215,28 @@ export const AdminCertificates: React.FC = () => {
     } finally {
       setDownloadingId(null);
     }
+  };
+
+  // Team member handlers
+  const handleSaveTeamMember = async (memberData: Partial<TeamMember>) => {
+    await saveTeamMember(memberData);
+    await loadTeam(certificates);
+  };
+
+  const handleDeleteTeamMember = async (id: string) => {
+    await deleteTeamMember(id);
+    await loadTeam(certificates);
+  };
+
+  const handleIssueCertForMember = (member: TeamMember) => {
+    setCertPrefill({
+      name: member.full_name,
+      email: member.email,
+      role: member.role,
+      startDate: member.start_date || '',
+      endDate: member.end_date || '',
+    });
+    setIsFormOpen(true);
   };
 
   const filtered = certificates.filter((c) => {
@@ -226,134 +287,263 @@ export const AdminCertificates: React.FC = () => {
       </header>
 
       {/* Main Content */}
-      <main className="py-8 sm:py-12 flex-1">
+      <main className="py-8 sm:py-10 flex-1">
         <Container>
-          {/* Title & Issue Action */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-            <div>
-              <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
-                Certificates
-              </h1>
-              <p className="text-xs sm:text-sm text-muted mt-0.5">
-                Issue, inspect, download, or revoke official verification certificates.
-              </p>
-            </div>
+          {/* Top-Level Tab Switcher */}
+          <div className="flex items-center gap-2 border-b border-line mb-8 overflow-x-auto pb-px">
+            <button
+              type="button"
+              onClick={() => setActiveTab('certificates')}
+              className={`pb-3 px-3 text-xs sm:text-sm font-heading font-extrabold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap cursor-pointer ${
+                activeTab === 'certificates'
+                  ? 'border-accent text-accent'
+                  : 'border-transparent text-muted hover:text-ink'
+              }`}
+            >
+              <Award size={16} />
+              <span>Certificates</span>
+              <span className="px-2 py-0.5 rounded-full text-[10px] bg-soft border border-line font-bold">
+                {certificates.length}
+              </span>
+            </button>
 
-            <Button variant="primary" onClick={() => setIsFormOpen(true)}>
-              <PlusCircle size={16} /> Issue Certificate
-            </Button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('team')}
+              className={`pb-3 px-3 text-xs sm:text-sm font-heading font-extrabold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap cursor-pointer ${
+                activeTab === 'team'
+                  ? 'border-accent text-accent'
+                  : 'border-transparent text-muted hover:text-ink'
+              }`}
+            >
+              <Users size={16} />
+              <span>Employees & Interns</span>
+              <span className="px-2 py-0.5 rounded-full text-[10px] bg-soft border border-line font-bold">
+                {teamMembers.length}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('controls')}
+              className={`pb-3 px-3 text-xs sm:text-sm font-heading font-extrabold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap cursor-pointer ${
+                activeTab === 'controls'
+                  ? 'border-accent text-accent'
+                  : 'border-transparent text-muted hover:text-ink'
+              }`}
+            >
+              <ShieldCheck size={16} />
+              <span>Admin Controls & Recommendations</span>
+            </button>
           </div>
 
-          {/* Temporary Password Notice (Shown once) */}
-          {tempPasswordNotice && (
-            <div className="mb-6 p-4 rounded-[12px] bg-accent-pale border border-accent/30 text-ink flex items-start justify-between gap-3 shadow-sm">
-              <div className="flex items-start gap-3">
-                <KeyRound size={20} className="text-accent flex-shrink-0 mt-0.5" />
-                <div className="text-xs">
-                  <strong className="text-sm font-heading font-extrabold text-accent block mb-1">
-                    New Member Account Created
-                  </strong>
-                  <p className="text-muted leading-relaxed">
-                    A new account was created for <strong>{tempPasswordNotice.email}</strong>. Share this temporary password with the recipient:
+          {/* TAB 1: CERTIFICATES */}
+          {activeTab === 'certificates' && (
+            <div className="space-y-6 animate-in fade-in duration-200">
+              {/* Title & Issue Action */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+                    Certificates
+                  </h1>
+                  <p className="text-xs sm:text-sm text-muted mt-0.5">
+                    Issue, inspect, download, or revoke official verification certificates.
                   </p>
-                  <code className="inline-block mt-2 px-2.5 py-1 bg-white border border-line rounded font-mono font-bold text-accent text-sm">
-                    {tempPasswordNotice.tempPass}
-                  </code>
+                </div>
+
+                <Button
+                  variant="primary"
+                  onClick={() => {
+                    setCertPrefill({});
+                    setIsFormOpen(true);
+                  }}
+                >
+                  <PlusCircle size={16} /> Issue Certificate
+                </Button>
+              </div>
+
+              {/* Temporary Password Notice (Shown once) */}
+              {tempPasswordNotice && (
+                <div className="p-4 rounded-[12px] bg-accent-pale border border-accent/30 text-ink flex items-start justify-between gap-3 shadow-sm">
+                  <div className="flex items-start gap-3">
+                    <KeyRound size={20} className="text-accent flex-shrink-0 mt-0.5" />
+                    <div className="text-xs">
+                      <strong className="text-sm font-heading font-extrabold text-accent block mb-1">
+                        New Member Account Created
+                      </strong>
+                      <p className="text-muted leading-relaxed">
+                        A new account was created for <strong>{tempPasswordNotice.email}</strong>. Share this temporary password with the recipient:
+                      </p>
+                      <code className="inline-block mt-2 px-2.5 py-1 bg-white border border-line rounded font-mono font-bold text-accent text-sm">
+                        {tempPasswordNotice.tempPass}
+                      </code>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setTempPasswordNotice(null)}
+                    className="p-1 rounded text-muted hover:text-ink"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              )}
+
+              {/* Search & Filter Toolbar */}
+              <div className="bg-white border border-line rounded-[12px] p-3 sm:p-4 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div className="relative flex-1 max-w-md">
+                  <Search
+                    size={16}
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted pointer-events-none"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Search by name, ID, or role..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="w-full pl-10 pr-3 py-2 text-xs sm:text-sm border border-line rounded-[8px] focus:outline-none focus:ring-2 focus:ring-accent"
+                  />
+                </div>
+
+                <div className="inline-flex rounded-[8px] border border-line p-1 bg-soft text-xs font-bold self-start sm:self-auto">
+                  <button
+                    type="button"
+                    onClick={() => setStatusFilter('all')}
+                    className={`px-3 py-1.5 rounded-[6px] transition-colors cursor-pointer ${
+                      statusFilter === 'all'
+                        ? 'bg-white text-ink shadow-sm'
+                        : 'text-muted hover:text-ink'
+                    }`}
+                  >
+                    All ({certificates.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setStatusFilter('valid')}
+                    className={`px-3 py-1.5 rounded-[6px] transition-colors cursor-pointer ${
+                      statusFilter === 'valid'
+                        ? 'bg-white text-success shadow-sm'
+                        : 'text-muted hover:text-ink'
+                    }`}
+                  >
+                    Valid ({certificates.filter((c) => !c.revoked).length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setStatusFilter('revoked')}
+                    className={`px-3 py-1.5 rounded-[6px] transition-colors cursor-pointer ${
+                      statusFilter === 'revoked'
+                        ? 'bg-white text-warning shadow-sm'
+                        : 'text-muted hover:text-ink'
+                    }`}
+                  >
+                    Revoked ({certificates.filter((c) => c.revoked).length})
+                  </button>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={() => setTempPasswordNotice(null)}
-                className="p-1 rounded text-muted hover:text-ink"
-              >
-                <X size={16} />
-              </button>
+
+              {/* Table / Cards */}
+              {loading ? (
+                <div className="bg-white border border-line rounded-[12px] p-6 space-y-4 shadow-sm">
+                  <Skeleton height="36px" width="100%" />
+                  <Skeleton height="36px" width="100%" />
+                  <Skeleton height="36px" width="100%" />
+                  <Skeleton height="36px" width="100%" />
+                </div>
+              ) : filtered.length === 0 ? (
+                <div className="bg-white border border-line rounded-[12px] p-12 text-center shadow-card max-w-md mx-auto">
+                  <AlertCircle size={36} className="mx-auto text-line mb-3" />
+                  <h3 className="font-heading font-extrabold text-base text-ink">
+                    No certificates found
+                  </h3>
+                  <p className="text-xs text-muted mt-1">
+                    {searchTerm
+                      ? 'No results matched your search query.'
+                      : 'Click "Issue Certificate" to grant your first certificate.'}
+                  </p>
+                </div>
+              ) : (
+                <CertificateTable
+                  certificates={filtered}
+                  onView={setActivePreview}
+                  onDownload={handleDownload}
+                  onToggleRevoke={handleToggleRevoke}
+                  copiedId={copiedId}
+                  onCopyLink={handleCopyLink}
+                  actionLoadingId={actionLoadingId}
+                />
+              )}
             </div>
           )}
 
-          {/* Search & Filter Toolbar */}
-          <div className="bg-white border border-line rounded-[12px] p-3 sm:p-4 mb-6 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-            <div className="relative flex-1 max-w-md">
-              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
-              <input
-                type="text"
-                placeholder="Search by name, ID, or role..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-3 py-2 text-xs sm:text-sm border border-line rounded-[8px] focus:outline-none focus:ring-2 focus:ring-accent"
+          {/* TAB 2: EMPLOYEES & INTERNS */}
+          {activeTab === 'team' && (
+            <div className="space-y-6 animate-in fade-in duration-200">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+                    Employees & Interns
+                  </h1>
+                  <p className="text-xs sm:text-sm text-muted mt-0.5">
+                    Manage contact info, roles, tenures, and issued credentials for everyone working with you.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="primary"
+                    onClick={() => {
+                      setEditingMember(null);
+                      setIsMemberFormOpen(true);
+                    }}
+                  >
+                    <PlusCircle size={16} /> Add Member
+                  </Button>
+                </div>
+              </div>
+
+              <TeamDirectory
+                members={teamMembers}
+                onAddClick={() => {
+                  setEditingMember(null);
+                  setIsMemberFormOpen(true);
+                }}
+                onViewMember={(m) => setActiveDetailMember(m)}
+                onEditMember={(m) => {
+                  setEditingMember(m);
+                  setIsMemberFormOpen(true);
+                }}
+                onDeleteMember={handleDeleteTeamMember}
+                onIssueCertificateForMember={handleIssueCertForMember}
               />
             </div>
-
-            <div className="inline-flex rounded-[8px] border border-line p-1 bg-soft text-xs font-bold self-start sm:self-auto">
-              <button
-                type="button"
-                onClick={() => setStatusFilter('all')}
-                className={`px-3 py-1.5 rounded-[6px] transition-colors ${
-                  statusFilter === 'all' ? 'bg-white text-ink shadow-sm' : 'text-muted hover:text-ink'
-                }`}
-              >
-                All ({certificates.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setStatusFilter('valid')}
-                className={`px-3 py-1.5 rounded-[6px] transition-colors ${
-                  statusFilter === 'valid' ? 'bg-white text-success shadow-sm' : 'text-muted hover:text-ink'
-                }`}
-              >
-                Valid ({certificates.filter((c) => !c.revoked).length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setStatusFilter('revoked')}
-                className={`px-3 py-1.5 rounded-[6px] transition-colors ${
-                  statusFilter === 'revoked' ? 'bg-white text-warning shadow-sm' : 'text-muted hover:text-ink'
-                }`}
-              >
-                Revoked ({certificates.filter((c) => c.revoked).length})
-              </button>
-            </div>
-          </div>
-
-          {/* Table / Cards */}
-          {loading ? (
-            <div className="bg-white border border-line rounded-[12px] p-6 space-y-4 shadow-sm">
-              <Skeleton height="36px" width="100%" />
-              <Skeleton height="36px" width="100%" />
-              <Skeleton height="36px" width="100%" />
-              <Skeleton height="36px" width="100%" />
-            </div>
-          ) : filtered.length === 0 ? (
-            <div className="bg-white border border-line rounded-[12px] p-12 text-center shadow-card max-w-md mx-auto">
-              <AlertCircle size={36} className="mx-auto text-line mb-3" />
-              <h3 className="font-heading font-extrabold text-base text-ink">
-                No certificates found
-              </h3>
-              <p className="text-xs text-muted mt-1">
-                {searchTerm ? 'No results matched your search query.' : 'Click "Issue Certificate" to grant your first certificate.'}
-              </p>
-            </div>
-          ) : (
-            <CertificateTable
-              certificates={filtered}
-              onView={setActivePreview}
-              onDownload={handleDownload}
-              onToggleRevoke={handleToggleRevoke}
-              copiedId={copiedId}
-              onCopyLink={handleCopyLink}
-              actionLoadingId={actionLoadingId}
-            />
           )}
 
-          {/* Hidden off-screen full-size rendering for capture */}
+          {/* TAB 3: ADMIN CONTROLS & RECOMMENDATIONS */}
+          {activeTab === 'controls' && (
+            <div className="animate-in fade-in duration-200">
+              <AdminControlsOverview />
+            </div>
+          )}
+
+          {/* Hidden off-screen full-size rendering for PDF capture */}
           {certificates.map((cert) => (
             <div
-              key={`hidden-${cert.id}`}
-              style={{ position: 'fixed', left: '-9999px', top: '0', pointerEvents: 'none' }}
-              aria-hidden="true"
+              key={`capture-${cert.id}`}
+              style={{
+                position: 'fixed',
+                left: '-9999px',
+                top: 0,
+                width: '1123px',
+                height: '794px',
+                overflow: 'hidden',
+                zIndex: -50,
+                pointerEvents: 'none',
+              }}
             >
               <Certificate
                 id={cert.id}
+                elementId={`certificate-${cert.id}`}
                 name={cert.name}
                 role={cert.role}
                 type={cert.type}
@@ -361,7 +551,6 @@ export const AdminCertificates: React.FC = () => {
                 endDate={cert.end_date}
                 signerName={cert.issuer_name}
                 signerTitle={cert.issuer_title}
-                staticCapture={true}
               />
             </div>
           ))}
@@ -376,14 +565,50 @@ export const AdminCertificates: React.FC = () => {
       {/* Issue Certificate Form */}
       <CertificateForm
         isOpen={isFormOpen}
-        onClose={() => setIsFormOpen(false)}
+        onClose={() => {
+          setIsFormOpen(false);
+          setCertPrefill({});
+        }}
         onSubmit={handleIssueCertificate}
         initialIssuerName={profile?.full_name || ''}
         initialIssuerTitle="Director"
         initialIssuerEmail={user?.email || ''}
+        initialRecipientName={certPrefill.name}
+        initialRecipientEmail={certPrefill.email}
+        initialRole={certPrefill.role}
+        initialStartDate={certPrefill.startDate}
+        initialEndDate={certPrefill.endDate}
       />
 
-      {/* Preview Modal */}
+      {/* Add / Edit Team Member Form Modal */}
+      <TeamMemberFormModal
+        isOpen={isMemberFormOpen}
+        onClose={() => {
+          setIsMemberFormOpen(false);
+          setEditingMember(null);
+        }}
+        onSave={handleSaveTeamMember}
+        initialMember={editingMember}
+      />
+
+      {/* Detailed Member Dossier Modal */}
+      <TeamMemberDetailModal
+        member={activeDetailMember}
+        certificates={certificates}
+        isOpen={Boolean(activeDetailMember)}
+        onClose={() => setActiveDetailMember(null)}
+        onEdit={(m) => {
+          setEditingMember(m);
+          setIsMemberFormOpen(true);
+        }}
+        onDelete={handleDeleteTeamMember}
+        onIssueCertificate={handleIssueCertForMember}
+        onViewCertificate={(c) => {
+          setActivePreview(c);
+        }}
+      />
+
+      {/* Certificate Preview Modal */}
       {activePreview && (
         <div className="fixed inset-0 z-50 bg-brand-deep/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-[16px] border border-line shadow-2xl w-full max-w-4xl p-5 sm:p-6 overflow-hidden">
@@ -408,7 +633,7 @@ export const AdminCertificates: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActivePreview(null)}
-                  className="p-2 rounded-[8px] border border-line hover:bg-soft text-muted hover:text-ink"
+                  className="p-2 rounded-[8px] border border-line hover:bg-soft text-muted hover:text-ink cursor-pointer"
                 >
                   <X size={18} />
                 </button>
@@ -434,4 +659,5 @@ export const AdminCertificates: React.FC = () => {
     </div>
   );
 };
+
 export default AdminCertificates;

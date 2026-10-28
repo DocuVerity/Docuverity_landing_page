@@ -21,6 +21,11 @@ export interface CertificateFormProps {
   initialIssuerName?: string;
   initialIssuerTitle?: string;
   initialIssuerEmail?: string;
+  initialRecipientName?: string;
+  initialRecipientEmail?: string;
+  initialRole?: string;
+  initialStartDate?: string;
+  initialEndDate?: string;
 }
 
 export const CertificateForm: React.FC<CertificateFormProps> = ({
@@ -30,13 +35,18 @@ export const CertificateForm: React.FC<CertificateFormProps> = ({
   initialIssuerName = '',
   initialIssuerTitle = 'Director',
   initialIssuerEmail = '',
+  initialRecipientName = '',
+  initialRecipientEmail = '',
+  initialRole = '',
+  initialStartDate = '',
+  initialEndDate = '',
 }) => {
-  const [name, setName] = useState('');
-  const [recipientEmail, setRecipientEmail] = useState('');
-  const [role, setRole] = useState('');
+  const [name, setName] = useState(initialRecipientName);
+  const [recipientEmail, setRecipientEmail] = useState(initialRecipientEmail);
+  const [role, setRole] = useState(initialRole);
   const [type, setType] = useState('Completion');
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
+  const [startDate, setStartDate] = useState(initialStartDate);
+  const [endDate, setEndDate] = useState(initialEndDate);
 
   // Issuer details
   const [issuerName, setIssuerName] = useState(initialIssuerName);
@@ -51,6 +61,16 @@ export const CertificateForm: React.FC<CertificateFormProps> = ({
     if (initialIssuerTitle) setIssuerTitle(initialIssuerTitle);
     if (initialIssuerEmail) setIssuerEmail(initialIssuerEmail);
   }, [initialIssuerName, initialIssuerTitle, initialIssuerEmail]);
+
+  useEffect(() => {
+    if (isOpen) {
+      if (initialRecipientName) setName(initialRecipientName);
+      if (initialRecipientEmail) setRecipientEmail(initialRecipientEmail);
+      if (initialRole) setRole(initialRole);
+      if (initialStartDate) setStartDate(initialStartDate);
+      if (initialEndDate) setEndDate(initialEndDate);
+    }
+  }, [isOpen, initialRecipientName, initialRecipientEmail, initialRole, initialStartDate, initialEndDate]);
 
   if (!isOpen) return null;
 
