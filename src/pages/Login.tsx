@@ -5,6 +5,7 @@ import { supabase } from '../lib/supabase';
 import { useAuth } from '../auth/AuthProvider';
 import { Container } from '../components/layout/Container';
 import { Button } from '../components/ui/Button';
+import { BrandLogo } from '../components/ui/BrandLogo';
 
 export const Login: React.FC = () => {
   const navigate = useNavigate();
@@ -103,41 +104,45 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFD] flex flex-col justify-between">
+    <div className="min-h-screen bg-gradient-to-b from-soft via-white to-soft flex flex-col justify-between relative overflow-hidden">
+      {/* Background aurora glow */}
+      <div
+        className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-royal-500/10 rounded-full blur-[120px] pointer-events-none"
+        aria-hidden="true"
+      />
+
       {/* Header */}
-      <header className="bg-white border-b border-line py-4">
+      <header className="bg-white/80 backdrop-blur-md border-b border-line py-3.5 sticky top-0 z-40">
         <Container className="flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5" aria-label="DocuVerity home">
-            <span className="w-9 h-9 bg-brand text-white rounded-[8px] grid place-items-center">
-              <ShieldCheck size={20} strokeWidth={2} />
-            </span>
-            <span className="font-heading font-extrabold text-base text-ink tracking-tight">
-              DocuVerity
-            </span>
+            <BrandLogo height={36} />
           </Link>
-          <Link to="/" className="text-xs font-bold text-brand-mid hover:underline">
+          <Link
+            to="/"
+            className="text-xs font-bold text-royal-600 hover:text-royal-500 transition-colors"
+          >
             ← Back to Home
           </Link>
         </Container>
       </header>
 
       {/* Main card */}
-      <main className="py-12 sm:py-20 px-4 flex items-center justify-center">
-        <div className="w-full max-w-[420px] bg-white border border-line rounded-[16px] shadow-card p-6 sm:p-8">
+      <main className="py-12 sm:py-20 px-4 flex items-center justify-center relative z-10">
+        <div className="w-full max-w-[420px] bg-white/95 backdrop-blur-xl border border-line rounded-[18px] shadow-[0_20px_50px_rgba(10,31,68,0.10)] p-7 sm:p-9">
           <div className="text-center mb-6">
-            <span className="text-[11px] font-heading font-extrabold text-brand-mid uppercase tracking-[0.14em] block mb-1">
+            <span className="text-[10px] font-heading font-extrabold text-royal-600 uppercase tracking-[0.14em] px-3 py-1 bg-royal-50 border border-royal-200 rounded-full inline-block mb-3">
               DocuVerity Access
             </span>
             <h1 className="font-heading text-2xl font-extrabold text-ink tracking-tight">
               Sign In
             </h1>
-            <p className="text-xs text-muted mt-1.5">
+            <p className="text-xs text-muted mt-1.5 font-normal">
               Access your certificates or administration console.
             </p>
           </div>
 
           {errorMessage && (
-            <div className="p-3 mb-5 bg-danger-pale border border-[#FECDD3] text-danger rounded-[8px] text-xs font-medium">
+            <div className="p-3 mb-5 bg-danger-pale border border-[#FECDD3] text-danger rounded-[10px] text-xs font-medium">
               {errorMessage}
             </div>
           )}
@@ -155,7 +160,7 @@ export const Login: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@company.com"
-                  className="w-full pl-10 pr-3 py-2.5 text-sm border border-line rounded-[8px] focus:outline-none focus:ring-2 focus:ring-accent bg-white text-ink"
+                  className="w-full pl-10 pr-3.5 py-2.5 text-sm border border-line rounded-[10px] focus:outline-none focus:ring-2 focus:ring-royal-500/40 focus:border-royal-400 bg-white text-ink"
                 />
               </div>
             </div>
@@ -171,7 +176,7 @@ export const Login: React.FC = () => {
                     setResetEmail(email);
                     setShowForgotModal(true);
                   }}
-                  className="text-xs font-semibold text-accent hover:underline"
+                  className="text-xs font-semibold text-royal-600 hover:underline cursor-pointer"
                 >
                   Forgot password?
                 </button>
@@ -184,7 +189,7 @@ export const Login: React.FC = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-3 py-2.5 text-sm border border-line rounded-[8px] focus:outline-none focus:ring-2 focus:ring-accent bg-white text-ink"
+                  className="w-full pl-10 pr-3.5 py-2.5 text-sm border border-line rounded-[10px] focus:outline-none focus:ring-2 focus:ring-royal-500/40 focus:border-royal-400 bg-white text-ink"
                 />
               </div>
             </div>
@@ -193,7 +198,7 @@ export const Login: React.FC = () => {
               type="submit"
               variant="primary"
               disabled={isSubmitting}
-              className="w-full mt-2"
+              className="w-full mt-3 min-h-[46px]"
             >
               {isSubmitting ? (
                 <>

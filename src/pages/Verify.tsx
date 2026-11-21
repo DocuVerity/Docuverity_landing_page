@@ -4,6 +4,7 @@ import { ShieldCheck, Check, AlertTriangle, X, ArrowLeft } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { Container } from '../components/layout/Container';
 import { Skeleton } from '../components/ui/Skeleton';
+import { BrandLogo } from '../components/ui/BrandLogo';
 
 interface VerifiedCertificate {
   name: string;
@@ -111,25 +112,15 @@ export const Verify: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F8FAFD] flex flex-col justify-between">
       {/* Dark DocuVerity Header */}
-      <header className="bg-brand-deep text-white py-4 border-b border-white/10">
+      <header className="bg-navy-950 text-white py-4 border-b border-navy-800">
         <Container className="flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5" aria-label="DocuVerity home">
-            <span className="w-9 h-9 bg-brand text-white rounded-[8px] grid place-items-center border border-white/20">
-              <ShieldCheck size={20} strokeWidth={2} />
-            </span>
-            <span className="flex flex-col">
-              <strong className="font-heading font-extrabold text-base text-white tracking-tight leading-none">
-                DocuVerity
-              </strong>
-              <small className="text-[10px] text-blue-200/60 font-semibold uppercase tracking-wider">
-                Automotive Verification Platform
-              </small>
-            </span>
+            <BrandLogo variant="on-navy" height={36} />
           </Link>
 
           <Link
             to="/"
-            className="text-xs font-bold text-blue-200 hover:text-white transition-colors inline-flex items-center gap-1.5"
+            className="text-xs font-bold text-royal-300 hover:text-white transition-colors inline-flex items-center gap-1.5"
           >
             <ArrowLeft size={14} /> Back
           </Link>

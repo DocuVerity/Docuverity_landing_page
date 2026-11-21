@@ -9,6 +9,7 @@ import { Certificate } from '../components/certificates/Certificate';
 import { Skeleton } from '../components/ui/Skeleton';
 import { Button } from '../components/ui/Button';
 import { downloadCertificatePdf } from '../lib/pdf';
+import { BrandLogo } from '../components/ui/BrandLogo';
 
 export const MyCertificates: React.FC = () => {
   const { user, profile, signOut } = useAuth();
@@ -61,21 +62,20 @@ export const MyCertificates: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFD] flex flex-col justify-between">
+    <div className="min-h-screen bg-soft/60 flex flex-col justify-between">
       {/* App Header */}
-      <header className="bg-white border-b border-line sticky top-0 z-40">
+      <header className="bg-white/90 backdrop-blur-md border-b border-line sticky top-0 z-40 shadow-xs">
+        <div className="h-[2px] w-full bg-gradient-to-r from-navy-900 via-royal-500 to-royal-400" />
         <Container className="h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2.5" aria-label="DocuVerity home">
-            <span className="w-9 h-9 bg-brand text-white rounded-[8px] grid place-items-center">
-              <ShieldCheck size={20} strokeWidth={2} />
-            </span>
-            <span className="font-heading font-extrabold text-base text-ink tracking-tight">
-              DocuVerity
+          <Link to="/" className="flex items-center gap-3" aria-label="DocuVerity home">
+            <BrandLogo height={34} />
+            <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-royal-50 text-royal-600 border border-royal-200 text-[10px] font-extrabold uppercase tracking-wider">
+              Member Portal
             </span>
           </Link>
 
           <div className="flex items-center gap-3">
-            <span className="text-xs text-muted hidden sm:inline">
+            <span className="text-xs text-muted font-medium hidden sm:inline">
               {profile?.full_name || user?.email}
             </span>
             <Button variant="quiet" size="sm" onClick={handleSignOut}>

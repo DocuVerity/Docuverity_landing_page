@@ -41,17 +41,17 @@ export const CertificateTable: React.FC<CertificateTableProps> = ({
   return (
     <>
       {/* Desktop Table (>= 768px) */}
-      <div className="hidden md:block bg-white border border-line rounded-[12px] overflow-hidden shadow-card">
+      <div className="hidden md:block bg-white border border-line rounded-[14px] overflow-hidden shadow-card">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-[#FAFBFD] border-b border-line text-xs font-heading font-extrabold text-ink">
-              <th className="py-3.5 px-5">ID</th>
-              <th className="py-3.5 px-5">Recipient</th>
-              <th className="py-3.5 px-5">Role</th>
-              <th className="py-3.5 px-5">Type</th>
-              <th className="py-3.5 px-5">Issued</th>
-              <th className="py-3.5 px-5">Status</th>
-              <th className="py-3.5 px-5 text-right">Actions</th>
+            <tr className="bg-gradient-to-b from-[#FAFBFD] to-white border-b border-line text-xs font-heading font-extrabold text-ink">
+              <th className="py-4 px-5">ID</th>
+              <th className="py-4 px-5">Recipient</th>
+              <th className="py-4 px-5">Role</th>
+              <th className="py-4 px-5">Type</th>
+              <th className="py-4 px-5">Issued</th>
+              <th className="py-4 px-5">Status</th>
+              <th className="py-4 px-5 text-right">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line text-xs">
@@ -63,7 +63,7 @@ export const CertificateTable: React.FC<CertificateTableProps> = ({
               });
 
               return (
-                <tr key={cert.id} className="hover:bg-soft/40 transition-colors">
+                <tr key={cert.id} className="hover:bg-soft/60 transition-colors">
                   <td className="py-3.5 px-5 font-mono font-bold text-ink">
                     {cert.id}
                   </td>
@@ -92,7 +92,7 @@ export const CertificateTable: React.FC<CertificateTableProps> = ({
                         type="button"
                         onClick={() => onView(cert)}
                         title="View preview"
-                        className="p-1.5 rounded-[6px] border border-line hover:bg-soft text-ink hover:text-brand-mid transition-colors"
+                        className="p-1.5 rounded-[8px] border border-line hover:border-royal-400 hover:bg-royal-50/60 text-ink hover:text-royal-600 transition-colors cursor-pointer"
                       >
                         <Eye size={15} />
                       </button>
@@ -101,7 +101,7 @@ export const CertificateTable: React.FC<CertificateTableProps> = ({
                         type="button"
                         onClick={() => onDownload(cert)}
                         title="Download PDF"
-                        className="p-1.5 rounded-[6px] border border-line hover:bg-soft text-ink hover:text-brand-mid transition-colors"
+                        className="p-1.5 rounded-[8px] border border-line hover:border-royal-400 hover:bg-royal-50/60 text-ink hover:text-royal-600 transition-colors cursor-pointer"
                       >
                         <Download size={15} />
                       </button>
@@ -110,7 +110,7 @@ export const CertificateTable: React.FC<CertificateTableProps> = ({
                         type="button"
                         onClick={() => onCopyLink(cert.id)}
                         title="Copy verification link"
-                        className="p-1.5 rounded-[6px] border border-line hover:bg-soft text-ink hover:text-brand-mid transition-colors"
+                        className="p-1.5 rounded-[8px] border border-line hover:border-royal-400 hover:bg-royal-50/60 text-ink hover:text-royal-600 transition-colors cursor-pointer"
                       >
                         {copiedId === cert.id ? <Check size={15} className="text-success" /> : <Copy size={15} />}
                       </button>
@@ -120,7 +120,7 @@ export const CertificateTable: React.FC<CertificateTableProps> = ({
                         onClick={() => onToggleRevoke(cert)}
                         disabled={actionLoadingId === cert.id}
                         title={cert.revoked ? 'Restore certificate' : 'Revoke certificate'}
-                        className={`p-1.5 rounded-[6px] border text-xs font-bold transition-colors ${
+                        className={`p-1.5 rounded-[8px] border text-xs font-bold transition-colors cursor-pointer ${
                           cert.revoked
                             ? 'border-[#BBF7D0] text-[#166534] bg-success-pale hover:bg-[#D1FAE5]'
                             : 'border-[#FECDD3] text-danger bg-danger-pale hover:bg-[#FEE2E2]'

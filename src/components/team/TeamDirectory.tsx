@@ -72,10 +72,10 @@ export const TeamDirectory: React.FC<TeamDirectoryProps> = ({
     <div className="space-y-6">
       {/* KPI Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="p-4 bg-white border border-line rounded-[12px] shadow-sm">
-          <div className="flex items-center gap-3">
-            <span className="w-10 h-10 rounded-[10px] bg-brand text-white grid place-items-center">
-              <Users size={20} />
+        <Card className="p-5 bg-white border border-line rounded-[14px] shadow-card hover:shadow-card-hover transition-all">
+          <div className="flex items-center gap-3.5">
+            <span className="w-11 h-11 rounded-[12px] bg-gradient-to-br from-navy-900 to-navy-950 text-white grid place-items-center shadow-xs flex-shrink-0">
+              <Users size={20} strokeWidth={2.2} />
             </span>
             <div>
               <p className="text-xs text-muted font-bold">Total Roster</p>
@@ -86,24 +86,24 @@ export const TeamDirectory: React.FC<TeamDirectoryProps> = ({
           </div>
         </Card>
 
-        <Card className="p-4 bg-white border border-line rounded-[12px] shadow-sm">
-          <div className="flex items-center gap-3">
-            <span className="w-10 h-10 rounded-[10px] bg-blue-50 text-accent grid place-items-center">
-              <Award size={20} />
+        <Card className="p-5 bg-white border border-line rounded-[14px] shadow-card hover:shadow-card-hover transition-all">
+          <div className="flex items-center gap-3.5">
+            <span className="w-11 h-11 rounded-[12px] bg-gradient-to-br from-royal-500 to-royal-600 text-white grid place-items-center shadow-xs flex-shrink-0">
+              <Award size={20} strokeWidth={2.2} />
             </span>
             <div>
               <p className="text-xs text-muted font-bold">Active Interns</p>
-              <p className="font-heading font-extrabold text-2xl text-accent leading-tight">
+              <p className="font-heading font-extrabold text-2xl text-royal-600 leading-tight">
                 {members.filter((m) => m.type === 'Intern' && m.status === 'Active').length}
               </p>
             </div>
           </div>
         </Card>
 
-        <Card className="p-4 bg-white border border-line rounded-[12px] shadow-sm">
-          <div className="flex items-center gap-3">
-            <span className="w-10 h-10 rounded-[10px] bg-emerald-50 text-emerald-600 grid place-items-center">
-              <Users size={20} />
+        <Card className="p-5 bg-white border border-line rounded-[14px] shadow-card hover:shadow-card-hover transition-all">
+          <div className="flex items-center gap-3.5">
+            <span className="w-11 h-11 rounded-[12px] bg-gradient-to-br from-emerald-500 to-emerald-600 text-white grid place-items-center shadow-xs flex-shrink-0">
+              <Users size={20} strokeWidth={2.2} />
             </span>
             <div>
               <p className="text-xs text-muted font-bold">Currently Active</p>
@@ -114,10 +114,10 @@ export const TeamDirectory: React.FC<TeamDirectoryProps> = ({
           </div>
         </Card>
 
-        <Card className="p-4 bg-white border border-line rounded-[12px] shadow-sm">
-          <div className="flex items-center gap-3">
-            <span className="w-10 h-10 rounded-[10px] bg-amber-50 text-amber-600 grid place-items-center">
-              <Award size={20} />
+        <Card className="p-5 bg-white border border-line rounded-[14px] shadow-card hover:shadow-card-hover transition-all">
+          <div className="flex items-center gap-3.5">
+            <span className="w-11 h-11 rounded-[12px] bg-gradient-to-br from-amber-500 to-amber-600 text-white grid place-items-center shadow-xs flex-shrink-0">
+              <Award size={20} strokeWidth={2.2} />
             </span>
             <div>
               <p className="text-xs text-muted font-bold">Certified Members</p>
@@ -130,7 +130,7 @@ export const TeamDirectory: React.FC<TeamDirectoryProps> = ({
       </div>
 
       {/* Action Header & Search Filter */}
-      <div className="bg-white border border-line rounded-[12px] p-4 shadow-sm space-y-3">
+      <div className="bg-white border border-line rounded-[14px] p-4 sm:p-5 shadow-card space-y-3.5">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-md">
             <Search
@@ -142,7 +142,7 @@ export const TeamDirectory: React.FC<TeamDirectoryProps> = ({
               placeholder="Search by name, role, email, phone..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-3 py-2 text-xs sm:text-sm border border-line rounded-[8px] focus:outline-none focus:ring-2 focus:ring-accent"
+              className="w-full pl-10 pr-3.5 py-2 text-xs sm:text-sm border border-line rounded-[10px] focus:outline-none focus:ring-2 focus:ring-royal-500/40 focus:border-royal-400"
             />
           </div>
 
@@ -162,7 +162,7 @@ export const TeamDirectory: React.FC<TeamDirectoryProps> = ({
         </div>
 
         {/* Filter Pills */}
-        <div className="flex items-center gap-2 flex-wrap pt-2 border-t border-line text-xs">
+        <div className="flex items-center gap-2 flex-wrap pt-2.5 border-t border-line text-xs">
           <span className="text-muted font-bold flex items-center gap-1 mr-1">
             <Filter size={12} /> Filters:
           </span>
@@ -171,7 +171,7 @@ export const TeamDirectory: React.FC<TeamDirectoryProps> = ({
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value as 'All' | MemberType)}
-            className="px-2.5 py-1 border border-line rounded-[6px] text-xs font-semibold bg-soft text-ink focus:outline-none focus:ring-2 focus:ring-accent"
+            className="px-3 py-1.5 border border-line rounded-full text-xs font-semibold bg-soft text-ink focus:outline-none focus:ring-2 focus:ring-royal-500/40"
           >
             <option value="All">All Categories ({totalCount})</option>
             <option value="Intern">Interns ({internCount})</option>
@@ -184,7 +184,7 @@ export const TeamDirectory: React.FC<TeamDirectoryProps> = ({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as 'All' | MemberStatus)}
-            className="px-2.5 py-1 border border-line rounded-[6px] text-xs font-semibold bg-soft text-ink focus:outline-none focus:ring-2 focus:ring-accent"
+            className="px-3 py-1.5 border border-line rounded-full text-xs font-semibold bg-soft text-ink focus:outline-none focus:ring-2 focus:ring-royal-500/40"
           >
             <option value="All">All Statuses</option>
             <option value="Active">Active ({activeCount})</option>
@@ -197,7 +197,7 @@ export const TeamDirectory: React.FC<TeamDirectoryProps> = ({
             <select
               value={deptFilter}
               onChange={(e) => setDeptFilter(e.target.value)}
-              className="px-2.5 py-1 border border-line rounded-[6px] text-xs font-semibold bg-soft text-ink focus:outline-none focus:ring-2 focus:ring-accent"
+              className="px-3 py-1.5 border border-line rounded-full text-xs font-semibold bg-soft text-ink focus:outline-none focus:ring-2 focus:ring-royal-500/40"
             >
               <option value="All">All Departments</option>
               {departments.map((d) => (
@@ -217,7 +217,7 @@ export const TeamDirectory: React.FC<TeamDirectoryProps> = ({
                 setStatusFilter('All');
                 setDeptFilter('All');
               }}
-              className="text-xs text-accent hover:underline font-bold ml-auto"
+              className="text-xs text-royal-600 hover:underline font-bold ml-auto cursor-pointer"
             >
               Reset Filters
             </button>
