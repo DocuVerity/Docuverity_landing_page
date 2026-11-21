@@ -16,7 +16,7 @@ export const ExtractionModes: React.FC = () => {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {extraction.modes.map((mode) => {
+          {extraction.modes.map((mode, idx) => {
             const isOcr = mode.tag === 'OCR';
             const Icon = isOcr ? ScanText : Layers3;
 
@@ -25,14 +25,14 @@ export const ExtractionModes: React.FC = () => {
                 key={mode.tag}
                 hoverable
                 foldedCorner
-                className="p-7 sm:p-9 flex flex-col justify-between group border border-line hover:border-royal-400/40"
+                className={`p-7 sm:p-9 flex flex-col justify-between group border border-line hover:border-royal-400/40 startup-card stagger-${idx + 1}`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <span className="w-13 h-13 rounded-[12px] bg-gradient-to-br from-royal-50 via-soft to-royal-100 border border-royal-200/60 text-royal-600 grid place-items-center shadow-sm group-hover:scale-105 group-hover:border-royal-400 transition-all">
+                    <span className="w-13 h-13 rounded-[12px] bg-gradient-to-br from-royal-50 via-soft to-royal-100 border border-royal-200/60 text-royal-600 grid place-items-center shadow-sm group-hover:scale-110 group-hover:rotate-1 group-hover:border-royal-400 group-hover:shadow-[0_8px_20px_rgba(37,99,235,0.2)] transition-all">
                       <Icon size={24} strokeWidth={2} />
                     </span>
-                    <span className="px-3 py-1 rounded-full text-xs font-heading font-extrabold bg-royal-50 text-royal-600 border border-royal-200">
+                    <span className="px-3 py-1 rounded-full text-xs font-heading font-extrabold bg-royal-50 text-royal-600 border border-royal-200 group-hover:bg-royal-500 group-hover:text-white transition-colors">
                       {mode.tag}
                     </span>
                   </div>

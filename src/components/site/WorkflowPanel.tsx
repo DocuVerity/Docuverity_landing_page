@@ -27,8 +27,11 @@ export const WorkflowPanel: React.FC = () => {
             {workflowPanel.heading}
           </h2>
         </div>
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-royal-50 text-royal-600 border border-royal-200/80 shadow-sm flex-shrink-0">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold bg-royal-50 text-royal-600 border border-royal-200/80 shadow-xs flex-shrink-0">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-beacon absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
           {workflowPanel.status}
         </span>
       </div>
@@ -44,13 +47,20 @@ export const WorkflowPanel: React.FC = () => {
 
           {workflowPanel.stages.map((stage, idx) => {
             const Icon = stageIcons[idx];
+            const pulseClass =
+              idx === 0
+                ? 'animate-stage-pulse-1'
+                : idx === 1
+                ? 'animate-stage-pulse-2'
+                : 'animate-stage-pulse-3';
+
             return (
               <div
                 key={stage.title}
-                className="relative z-10 flex items-center justify-between gap-3 p-3.5 rounded-[12px] bg-soft/70 border border-line/80 hover:border-royal-300 hover:bg-soft transition-all duration-200 group"
+                className={`relative z-10 flex items-center justify-between gap-3 p-3.5 rounded-[12px] bg-soft/70 border border-line/80 hover:border-royal-300 hover:bg-soft hover:shadow-card transition-all duration-300 group cursor-default ${pulseClass}`}
               >
                 <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded-[10px] bg-white border border-line grid place-items-center text-royal-600 shadow-sm flex-shrink-0 group-hover:scale-105 group-hover:border-royal-400 transition-all">
+                  <span className="w-10 h-10 rounded-[10px] bg-white border border-line grid place-items-center text-royal-600 shadow-sm flex-shrink-0 group-hover:scale-105 group-hover:border-royal-400 group-hover:shadow-[0_4px_12px_rgba(37,99,235,0.2)] transition-all">
                     <Icon size={19} strokeWidth={2} />
                   </span>
                   <div className="flex flex-col">
@@ -62,7 +72,7 @@ export const WorkflowPanel: React.FC = () => {
                     </small>
                   </div>
                 </div>
-                <div className="flex items-center gap-1 text-emerald-600 flex-shrink-0">
+                <div className="flex items-center gap-1 text-emerald-600 flex-shrink-0 group-hover:scale-110 transition-transform">
                   <CheckCircle2 size={19} strokeWidth={2.2} />
                 </div>
               </div>

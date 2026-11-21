@@ -29,9 +29,12 @@ export const Performance: React.FC = () => {
               <tr className="border-b border-white/10 text-xs font-heading font-extrabold text-blue-200/90 bg-white/[0.04]">
                 <th className="py-4.5 px-6 w-1/3">{performance.columns[0]}</th>
                 <th className="py-4.5 px-6 w-1/3 text-blue-200/70">{performance.columns[1]}</th>
-                <th className="py-4.5 px-6 w-1/3 bg-royal-500/15 text-white border-l border-r border-royal-400/30 font-bold relative">
+                <th className="py-4.5 px-6 w-1/3 bg-royal-500/20 text-white border-l border-r border-royal-400/50 font-bold relative animate-column-glow">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-royal-400 animate-pulse" />
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-beacon absolute inline-flex h-full w-full rounded-full bg-royal-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-royal-400"></span>
+                    </span>
                     <span>{performance.columns[2]}</span>
                   </div>
                 </th>

@@ -33,17 +33,19 @@ export const Workflow: React.FC = () => {
           {workflow.steps.map((step, idx) => {
             const Icon = stepIcons[idx];
             return (
-              <div key={step.number} className="flex flex-col group">
+              <div key={step.number} className={`flex flex-col group stagger-${idx + 1}`}>
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="font-heading text-xs font-extrabold text-royal-600 bg-white border border-royal-200 px-2 py-0.5 rounded-full shadow-xs tracking-wider">
+                  <span className="font-heading text-xs font-extrabold text-royal-600 bg-white border border-royal-200 px-2.5 py-0.5 rounded-full shadow-xs tracking-wider group-hover:scale-105 group-hover:border-royal-400 group-hover:bg-royal-50 transition-all">
                     {step.number}
                   </span>
                   {idx < workflow.steps.length - 1 && (
-                    <div className="h-[2px] flex-1 bg-gradient-to-r from-royal-400 via-royal-500 to-royal-300 rounded-full shadow-[0_0_8px_rgba(37,99,235,0.3)]" aria-hidden="true" />
+                    <div className="h-[2px] flex-1 bg-royal-200/80 rounded-full relative overflow-hidden" aria-hidden="true">
+                      <div className="pipeline-beam" />
+                    </div>
                   )}
                 </div>
 
-                <div className="w-13 h-13 rounded-[14px] bg-white border border-line text-royal-600 grid place-items-center mb-4 shadow-card group-hover:border-royal-400 group-hover:scale-105 group-hover:shadow-[0_8px_24px_rgba(37,99,235,0.2)] transition-all duration-300">
+                <div className="w-13 h-13 rounded-[14px] bg-white border border-line text-royal-600 grid place-items-center mb-4 shadow-card group-hover:border-royal-400 group-hover:scale-110 group-hover:-translate-y-1 group-hover:shadow-[0_12px_28px_rgba(37,99,235,0.25)] transition-all duration-300">
                   <Icon size={24} strokeWidth={2} />
                 </div>
 

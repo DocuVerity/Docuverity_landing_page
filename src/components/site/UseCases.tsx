@@ -31,9 +31,9 @@ export const UseCases: React.FC = () => {
                 key={item.title}
                 hoverable
                 foldedCorner
-                className="p-6 sm:p-7 flex flex-col items-start group border border-line hover:border-royal-400/40"
+                className={`p-6 sm:p-7 flex flex-col items-start group border border-line hover:border-royal-400/40 startup-card stagger-${idx + 1}`}
               >
-                <div className="w-12 h-12 rounded-[12px] bg-gradient-to-br from-white to-royal-50 border border-royal-200/70 text-royal-600 grid place-items-center mb-5 shadow-xs group-hover:scale-105 group-hover:border-royal-400 transition-all">
+                <div className="w-12 h-12 rounded-[12px] bg-gradient-to-br from-white to-royal-50 border border-royal-200/70 text-royal-600 grid place-items-center mb-5 shadow-xs group-hover:scale-110 group-hover:rotate-1 group-hover:border-royal-400 group-hover:shadow-[0_8px_20px_rgba(37,99,235,0.2)] transition-all">
                   <Icon size={22} strokeWidth={2} />
                 </div>
                 <h3 className="font-heading text-base font-extrabold text-ink mb-2 group-hover:text-royal-600 transition-colors">

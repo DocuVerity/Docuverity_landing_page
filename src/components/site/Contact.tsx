@@ -16,17 +16,20 @@ export const Contact: React.FC = () => {
 
           {/* Decorative concentric rings */}
           <div
-            className="absolute -right-20 -bottom-20 w-[380px] h-[380px] border border-white/10 rounded-full pointer-events-none"
+            className="absolute -right-20 -bottom-20 w-[380px] h-[380px] border border-white/10 rounded-full pointer-events-none animate-drift"
             aria-hidden="true"
           />
           <div
-            className="absolute -right-8 -bottom-8 w-[260px] h-[260px] border border-white/10 rounded-full pointer-events-none"
+            className="absolute -right-8 -bottom-8 w-[260px] h-[260px] border border-white/10 rounded-full pointer-events-none animate-drift-reverse"
             aria-hidden="true"
           />
 
           <div className="relative z-10 max-w-xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 mb-3.5 backdrop-blur-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-royal-300" />
+              <span className="relative flex h-2 w-2">
+                <span className="animate-beacon absolute inline-flex h-full w-full rounded-full bg-royal-300 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-royal-300"></span>
+              </span>
               <p className="font-heading text-xs font-bold uppercase tracking-[0.14em] text-royal-200">
                 {contact.eyebrow}
               </p>

@@ -53,6 +53,12 @@ body {
 ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
 
+/* ===== Focus ring ===== */
+*:focus-visible {
+  outline: 2px solid var(--royal-500);
+  outline-offset: 2px;
+}
+
 /* ===== Reduced motion ===== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -62,34 +68,128 @@ body {
     scroll-behavior: auto !important;
   }
   .reveal { opacity: 1 !important; transform: none !important; }
+  .reveal .stagger-1,
+  .reveal .stagger-2,
+  .reveal .stagger-3,
+  .reveal .stagger-4,
+  .reveal .stagger-5,
+  .reveal .stagger-6 {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
-/* ===== Scroll Reveal ===== */
+/* ===== Scroll Reveal (Section Level) ===== */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(24px);
   transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
 }
 .reveal.revealed {
   opacity: 1;
   transform: translateY(0);
 }
-.reveal-delay-1 { transition-delay: 0.08s; }
-.reveal-delay-2 { transition-delay: 0.16s; }
-.reveal-delay-3 { transition-delay: 0.24s; }
-.reveal-delay-4 { transition-delay: 0.32s; }
-.reveal-delay-5 { transition-delay: 0.40s; }
 
-/* ===== Hero animated mesh ===== */
-.hero-mesh {
-  background:
-    radial-gradient(ellipse 80% 50% at 70% 30%, rgba(37,99,235,0.18) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 60% at 20% 80%, rgba(31,111,235,0.12) 0%, transparent 50%);
+/* ===== Staggered Child Entry (Startup Wave) ===== */
+.reveal .stagger-1 { opacity: 0; transform: translateY(20px); transition: all 0.65s cubic-bezier(0.16,1,0.3,1) 0.06s; }
+.reveal .stagger-2 { opacity: 0; transform: translateY(20px); transition: all 0.65s cubic-bezier(0.16,1,0.3,1) 0.14s; }
+.reveal .stagger-3 { opacity: 0; transform: translateY(20px); transition: all 0.65s cubic-bezier(0.16,1,0.3,1) 0.22s; }
+.reveal .stagger-4 { opacity: 0; transform: translateY(20px); transition: all 0.65s cubic-bezier(0.16,1,0.3,1) 0.30s; }
+.reveal .stagger-5 { opacity: 0; transform: translateY(20px); transition: all 0.65s cubic-bezier(0.16,1,0.3,1) 0.38s; }
+.reveal .stagger-6 { opacity: 0; transform: translateY(20px); transition: all 0.65s cubic-bezier(0.16,1,0.3,1) 0.46s; }
+
+.reveal.revealed .stagger-1,
+.reveal.revealed .stagger-2,
+.reveal.revealed .stagger-3,
+.reveal.revealed .stagger-4,
+.reveal.revealed .stagger-5,
+.reveal.revealed .stagger-6 {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-/* ===== Hero dot grid ===== */
+/* ===== Startup Card Micro-interactions ===== */
+.startup-card {
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.startup-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px -8px rgba(10, 31, 68, 0.12), 0 0 0 1px rgba(37, 99, 235, 0.25);
+  border-color: rgba(37, 99, 235, 0.3);
+}
+
+.startup-card-dark {
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.startup-card-dark:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 48px -8px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(96, 165, 250, 0.4), 0 0 32px rgba(37, 99, 235, 0.25);
+  border-color: rgba(96, 165, 250, 0.4);
+}
+
+/* ===== Radar Beacon Animation ===== */
+@keyframes beacon {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.animate-beacon {
+  animation: beacon 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* ===== Pipeline Light Beam Run ===== */
+@keyframes beamRun {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+.pipeline-beam {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(96, 165, 250, 0.95) 50%, transparent 100%);
+  animation: beamRun 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* ===== Sequential Stage Pulse in WorkflowPanel ===== */
+@keyframes stagePulse {
+  0%, 100% { opacity: 0.9; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.012); box-shadow: 0 4px 20px rgba(37, 99, 235, 0.14); }
+}
+.animate-stage-pulse-1 { animation: stagePulse 4.5s ease-in-out infinite; animation-delay: 0s; }
+.animate-stage-pulse-2 { animation: stagePulse 4.5s ease-in-out infinite; animation-delay: 1.5s; }
+.animate-stage-pulse-3 { animation: stagePulse 4.5s ease-in-out infinite; animation-delay: 3s; }
+
+/* ===== Performance Column Breathing Glow ===== */
+@keyframes columnBreath {
+  0%, 100% { box-shadow: 0 0 25px rgba(37, 99, 235, 0.15); border-color: rgba(96, 165, 250, 0.3); }
+  50% { box-shadow: 0 0 45px rgba(37, 99, 235, 0.35); border-color: rgba(96, 165, 250, 0.65); }
+}
+.animate-column-glow {
+  animation: columnBreath 4s ease-in-out infinite;
+}
+
+/* ===== Headline Shimmer ===== */
+@keyframes shimmerText {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer-headline {
+  background: linear-gradient(110deg, #60A5FA 0%, #93C5FD 25%, #FFFFFF 50%, #93C5FD 75%, #60A5FA 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerText 7s linear infinite;
+}
+
+/* ===== Hero animated mesh & grid ===== */
+.hero-mesh {
+  background:
+    radial-gradient(ellipse 80% 50% at 70% 30%, rgba(37,99,235,0.20) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 20% 80%, rgba(31,111,235,0.14) 0%, transparent 50%);
+}
+
 .dot-grid {
-  background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
@@ -102,23 +202,16 @@ body {
 }
 
 .glass-header {
-  background: rgba(255,255,255,0.80);
+  background: rgba(255,255,255,0.85);
   backdrop-filter: blur(20px) saturate(1.4);
   -webkit-backdrop-filter: blur(20px) saturate(1.4);
-}
-
-/* ===== Gradient text ===== */
-.gradient-text {
-  background: linear-gradient(135deg, #60A5FA 0%, #93C5FD 50%, #DBEAFE 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 /* ===== Button shine sweep ===== */
 .btn-shine {
   position: relative;
   overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .btn-shine::after {
   content: '';
@@ -127,13 +220,19 @@ body {
   left: -100%;
   width: 50%;
   height: 200%;
-  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.20) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.22) 50%, transparent 100%);
   transform: skewX(-20deg);
   transition: left 0.6s cubic-bezier(0.16,1,0.3,1);
   pointer-events: none;
 }
 .btn-shine:hover::after {
   left: 200%;
+}
+.btn-shine:hover {
+  transform: translateY(-2px);
+}
+.btn-shine:active {
+  transform: translateY(0px) scale(0.98);
 }
 
 /* ===== Folded corner ===== */
@@ -147,16 +246,10 @@ body {
   border-radius: 0 14px 0 8px;
   pointer-events: none;
   z-index: 2;
+  transition: background 0.3s ease;
 }
-
-/* ===== Card glow on hover ===== */
-.card-glow {
-  transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
-}
-.card-glow:hover {
-  box-shadow: 0 4px 12px rgba(10,31,68,0.06), 0 16px 48px rgba(10,31,68,0.10), 0 0 0 1px rgba(37,99,235,0.12);
-  border-color: rgba(37,99,235,0.22);
-  transform: translateY(-4px);
+.folded-corner:hover::before {
+  background: linear-gradient(225deg, #DBEAFE 50%, #93C5FD 50%);
 }
 
 /* ===== Workflow connector ===== */

@@ -71,7 +71,7 @@ export const Hero: React.FC = () => {
 
           <h1 className="font-heading text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.12] tracking-[-0.035em] mb-5">
             {hero.headline}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-royal-400 via-royal-300 to-blue-100">
+            <span className="shimmer-headline inline-block">
               {hero.headlineHighlight}
             </span>
           </h1>
@@ -110,18 +110,23 @@ export const Hero: React.FC = () => {
         <div className="w-full flex justify-center lg:justify-end relative">
           {/* Decorative floating verified chip */}
           <div
-            className="absolute -top-4 -left-4 sm:-left-6 z-20 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-navy-900/90 border border-royal-400/30 text-white text-[11px] font-bold shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-md animate-float"
+            className="absolute -top-5 -left-4 sm:-left-8 z-20 hidden sm:flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-navy-900/90 border border-royal-400/40 text-white text-[11px] font-bold shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md animate-float hover:scale-105 transition-transform"
             aria-hidden="true"
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="relative flex h-2 w-2">
+              <span className="animate-beacon absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
             <span className="text-royal-300">ISO-Ready Architecture</span>
           </div>
 
           <div
-            className="absolute -bottom-4 -right-2 sm:-right-4 z-20 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-navy-900/90 border border-royal-400/30 text-white text-[11px] font-bold shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-md animate-float [animation-delay:2s]"
+            className="absolute -bottom-5 -right-2 sm:-right-6 z-20 hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-900/90 border border-royal-400/40 text-white text-[11px] font-bold shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md animate-float [animation-delay:2.5s] hover:scale-105 transition-transform"
             aria-hidden="true"
           >
-            <Check size={12} className="text-royal-400" />
+            <span className="w-4 h-4 rounded-full bg-royal-500/30 text-royal-300 grid place-items-center">
+              <Check size={11} strokeWidth={2.5} />
+            </span>
             <span className="text-blue-100">API Verified</span>
           </div>
 
