@@ -185,29 +185,29 @@ export const AdminControlsOverview: React.FC = () => {
           </p>
         </div>
 
-        <div className="inline-flex rounded-[8px] border border-line p-1 bg-soft text-xs font-bold">
+        <div className="inline-flex rounded-full border border-line/80 p-1 bg-soft/90 text-xs font-bold shadow-inner">
           <button
             type="button"
             onClick={() => setActiveTab('recommendations')}
-            className={`px-3 py-1.5 rounded-[6px] transition-colors flex items-center gap-1.5 ${
+            className={`px-3.5 py-1.5 rounded-full transition-all duration-200 flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'recommendations'
-                ? 'bg-white text-ink shadow-sm'
-                : 'text-muted hover:text-ink'
+                ? 'bg-white text-ink shadow-[0_1px_3px_rgba(10,31,68,0.1),inset_0_1px_0_#ffffff] font-extrabold'
+                : 'text-muted hover:text-ink hover:bg-white/50'
             }`}
           >
-            <Sparkles size={14} className="text-accent" /> Recommended Controls (
+            <Sparkles size={14} className="text-royal-500" /> Recommended Controls (
             {recommendations.length})
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('active')}
-            className={`px-3 py-1.5 rounded-[6px] transition-colors flex items-center gap-1.5 ${
+            className={`px-3.5 py-1.5 rounded-full transition-all duration-200 flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'active'
-                ? 'bg-white text-emerald-600 shadow-sm'
-                : 'text-muted hover:text-ink'
+                ? 'bg-white text-emerald-700 shadow-[0_1px_3px_rgba(10,31,68,0.1),inset_0_1px_0_#ffffff] font-extrabold'
+                : 'text-muted hover:text-ink hover:bg-white/50'
             }`}
           >
-            <CheckCircle2 size={14} /> Active Controls ({activeControls.length})
+            <CheckCircle2 size={14} className="text-emerald-600" /> Active Controls ({activeControls.length})
           </button>
         </div>
       </div>

@@ -83,15 +83,15 @@ export const Hero: React.FC = () => {
           <div className="flex flex-col sm:flex-row gap-3.5 w-full sm:w-auto mb-10">
             <a
               href={hero.primaryAction.href}
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-gradient-to-r from-royal-600 via-royal-500 to-royal-600 bg-[length:200%_auto] text-white font-bold text-sm hover:shadow-[0_8px_28px_rgba(37,99,235,0.45)] hover:-translate-y-0.5 active:translate-y-0 transition-all btn-shine w-full sm:w-auto"
+              className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-gradient-to-r from-royal-600 via-royal-500 to-royal-600 bg-[length:200%_auto] text-white font-extrabold text-sm border border-royal-400/40 shadow-[0_1px_2px_rgba(10,31,68,0.15),inset_0_1px_0_rgba(255,255,255,0.32),0_6px_24px_rgba(37,99,235,0.4)] hover:shadow-[0_10px_32px_rgba(37,99,235,0.55),inset_0_1px_0_rgba(255,255,255,0.45),0_0_0_1px_rgba(37,99,235,0.5)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985] transition-all btn-shine w-full sm:w-auto select-none tracking-tight"
             >
-              {hero.primaryAction.label} <ArrowRight size={17} />
+              {hero.primaryAction.label} <ArrowRight size={17} className="transition-transform duration-200 group-hover:translate-x-1" />
             </a>
             <a
               href={hero.secondaryAction.href}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-white/10 hover:bg-white/15 text-white font-bold text-sm border border-white/20 hover:border-white/30 backdrop-blur-sm transition-all w-full sm:w-auto"
+              className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-white/10 hover:bg-white/15 text-white font-extrabold text-sm border border-white/20 hover:border-white/35 backdrop-blur-md shadow-[0_1px_2px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.18)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.3)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985] transition-all w-full sm:w-auto select-none tracking-tight"
             >
-              {hero.secondaryAction.label} <ChevronRight size={17} />
+              {hero.secondaryAction.label} <ChevronRight size={17} className="transition-transform duration-200 group-hover:translate-x-0.5" />
             </a>
           </div>
 

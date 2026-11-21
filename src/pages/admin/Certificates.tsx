@@ -286,14 +286,14 @@ export const AdminCertificates: React.FC = () => {
       <main className="py-8 sm:py-10 flex-1">
         <Container>
           {/* Top-Level Tab Switcher */}
-          <div className="flex items-center gap-2 border-b border-line mb-8 overflow-x-auto pb-px">
+          <div className="flex items-center gap-1 sm:gap-2 border-b border-line mb-8 overflow-x-auto pb-px">
             <button
               type="button"
               onClick={() => setActiveTab('certificates')}
-              className={`pb-3.5 px-4 text-xs sm:text-sm font-heading font-extrabold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap cursor-pointer ${
+              className={`pb-3.5 px-4 text-xs sm:text-sm font-heading font-extrabold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap cursor-pointer rounded-t-lg ${
                 activeTab === 'certificates'
-                  ? 'border-royal-500 text-royal-600'
-                  : 'border-transparent text-muted hover:text-ink'
+                  ? 'border-royal-500 text-royal-600 bg-royal-50/30'
+                  : 'border-transparent text-muted hover:text-ink hover:bg-soft/50'
               }`}
             >
               <Award size={16} />
@@ -301,7 +301,7 @@ export const AdminCertificates: React.FC = () => {
               <span
                 className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                   activeTab === 'certificates'
-                    ? 'bg-royal-50 text-royal-600 border border-royal-200'
+                    ? 'bg-royal-50 text-royal-600 border border-royal-200 shadow-xs'
                     : 'bg-soft text-muted border border-line'
                 }`}
               >
@@ -312,10 +312,10 @@ export const AdminCertificates: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveTab('team')}
-              className={`pb-3.5 px-4 text-xs sm:text-sm font-heading font-extrabold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap cursor-pointer ${
+              className={`pb-3.5 px-4 text-xs sm:text-sm font-heading font-extrabold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap cursor-pointer rounded-t-lg ${
                 activeTab === 'team'
-                  ? 'border-royal-500 text-royal-600'
-                  : 'border-transparent text-muted hover:text-ink'
+                  ? 'border-royal-500 text-royal-600 bg-royal-50/30'
+                  : 'border-transparent text-muted hover:text-ink hover:bg-soft/50'
               }`}
             >
               <Users size={16} />
@@ -323,7 +323,7 @@ export const AdminCertificates: React.FC = () => {
               <span
                 className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                   activeTab === 'team'
-                    ? 'bg-royal-50 text-royal-600 border border-royal-200'
+                    ? 'bg-royal-50 text-royal-600 border border-royal-200 shadow-xs'
                     : 'bg-soft text-muted border border-line'
                 }`}
               >
@@ -334,10 +334,10 @@ export const AdminCertificates: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveTab('controls')}
-              className={`pb-3.5 px-4 text-xs sm:text-sm font-heading font-extrabold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap cursor-pointer ${
+              className={`pb-3.5 px-4 text-xs sm:text-sm font-heading font-extrabold flex items-center gap-2 border-b-2 transition-all whitespace-nowrap cursor-pointer rounded-t-lg ${
                 activeTab === 'controls'
-                  ? 'border-royal-500 text-royal-600'
-                  : 'border-transparent text-muted hover:text-ink'
+                  ? 'border-royal-500 text-royal-600 bg-royal-50/30'
+                  : 'border-transparent text-muted hover:text-ink hover:bg-soft/50'
               }`}
             >
               <ShieldCheck size={16} />
@@ -413,14 +413,14 @@ export const AdminCertificates: React.FC = () => {
                   />
                 </div>
 
-                <div className="inline-flex rounded-full border border-line p-1 bg-soft text-xs font-bold self-start sm:self-auto">
+                <div className="inline-flex rounded-full border border-line/80 p-1 bg-soft/90 text-xs font-bold self-start sm:self-auto shadow-inner">
                   <button
                     type="button"
                     onClick={() => setStatusFilter('all')}
-                    className={`px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-full transition-all duration-200 cursor-pointer ${
                       statusFilter === 'all'
-                        ? 'bg-white text-ink shadow-sm'
-                        : 'text-muted hover:text-ink'
+                        ? 'bg-white text-ink shadow-[0_1px_3px_rgba(10,31,68,0.1),inset_0_1px_0_#ffffff] font-extrabold'
+                        : 'text-muted hover:text-ink hover:bg-white/50'
                     }`}
                   >
                     All ({certificates.length})
@@ -428,10 +428,10 @@ export const AdminCertificates: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setStatusFilter('valid')}
-                    className={`px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-full transition-all duration-200 cursor-pointer ${
                       statusFilter === 'valid'
-                        ? 'bg-white text-emerald-600 shadow-sm'
-                        : 'text-muted hover:text-ink'
+                        ? 'bg-white text-emerald-700 shadow-[0_1px_3px_rgba(10,31,68,0.1),inset_0_1px_0_#ffffff] font-extrabold'
+                        : 'text-muted hover:text-ink hover:bg-white/50'
                     }`}
                   >
                     Valid ({certificates.filter((c) => !c.revoked).length})
@@ -439,10 +439,10 @@ export const AdminCertificates: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setStatusFilter('revoked')}
-                    className={`px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-full transition-all duration-200 cursor-pointer ${
                       statusFilter === 'revoked'
-                        ? 'bg-white text-amber-600 shadow-sm'
-                        : 'text-muted hover:text-ink'
+                        ? 'bg-white text-amber-700 shadow-[0_1px_3px_rgba(10,31,68,0.1),inset_0_1px_0_#ffffff] font-extrabold'
+                        : 'text-muted hover:text-ink hover:bg-white/50'
                     }`}
                   >
                     Revoked ({certificates.filter((c) => c.revoked).length})

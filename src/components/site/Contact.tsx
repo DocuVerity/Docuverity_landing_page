@@ -47,9 +47,9 @@ export const Contact: React.FC = () => {
           <div className="relative z-10 flex-shrink-0 w-full md:w-auto">
             <a
               href={contact.mailto}
-              className="inline-flex items-center justify-center gap-2.5 px-8 py-4 min-h-[50px] rounded-full bg-white text-navy-900 font-extrabold text-sm hover:bg-royal-50 hover:shadow-[0_8px_32px_rgba(255,255,255,0.4)] hover:-translate-y-0.5 active:translate-y-0 transition-all btn-shine w-full md:w-auto"
+              className="group inline-flex items-center justify-center gap-2.5 px-8 py-4 min-h-[50px] rounded-full bg-white text-navy-950 font-extrabold text-sm border border-white/80 shadow-[0_2px_4px_rgba(0,0,0,0.1),inset_0_1px_0_#ffffff,0_8px_28px_rgba(255,255,255,0.3)] hover:bg-royal-50 hover:shadow-[0_12px_36px_rgba(255,255,255,0.45),0_0_0_1px_rgba(255,255,255,0.9)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985] transition-all btn-shine w-full md:w-auto select-none tracking-tight"
             >
-              {contact.buttonText} <ArrowRight size={17} />
+              {contact.buttonText} <ArrowRight size={17} className="transition-transform duration-200 group-hover:translate-x-1" />
             </a>
           </div>
         </div>

@@ -92,7 +92,8 @@ export const CertificateTable: React.FC<CertificateTableProps> = ({
                         type="button"
                         onClick={() => onView(cert)}
                         title="View preview"
-                        className="p-1.5 rounded-[8px] border border-line hover:border-royal-400 hover:bg-royal-50/60 text-ink hover:text-royal-600 transition-colors cursor-pointer"
+                        className="action-icon-btn"
+                        aria-label="View preview"
                       >
                         <Eye size={15} />
                       </button>
@@ -101,7 +102,8 @@ export const CertificateTable: React.FC<CertificateTableProps> = ({
                         type="button"
                         onClick={() => onDownload(cert)}
                         title="Download PDF"
-                        className="p-1.5 rounded-[8px] border border-line hover:border-royal-400 hover:bg-royal-50/60 text-ink hover:text-royal-600 transition-colors cursor-pointer"
+                        className="action-icon-btn"
+                        aria-label="Download PDF"
                       >
                         <Download size={15} />
                       </button>
@@ -110,7 +112,8 @@ export const CertificateTable: React.FC<CertificateTableProps> = ({
                         type="button"
                         onClick={() => onCopyLink(cert.id)}
                         title="Copy verification link"
-                        className="p-1.5 rounded-[8px] border border-line hover:border-royal-400 hover:bg-royal-50/60 text-ink hover:text-royal-600 transition-colors cursor-pointer"
+                        className="action-icon-btn"
+                        aria-label="Copy verification link"
                       >
                         {copiedId === cert.id ? <Check size={15} className="text-success" /> : <Copy size={15} />}
                       </button>
@@ -120,11 +123,8 @@ export const CertificateTable: React.FC<CertificateTableProps> = ({
                         onClick={() => onToggleRevoke(cert)}
                         disabled={actionLoadingId === cert.id}
                         title={cert.revoked ? 'Restore certificate' : 'Revoke certificate'}
-                        className={`p-1.5 rounded-[8px] border text-xs font-bold transition-colors cursor-pointer ${
-                          cert.revoked
-                            ? 'border-[#BBF7D0] text-[#166534] bg-success-pale hover:bg-[#D1FAE5]'
-                            : 'border-[#FECDD3] text-danger bg-danger-pale hover:bg-[#FEE2E2]'
-                        }`}
+                        aria-label={cert.revoked ? 'Restore certificate' : 'Revoke certificate'}
+                        className={cert.revoked ? 'action-icon-btn-success' : 'action-icon-btn-danger'}
                       >
                         {cert.revoked ? <RotateCcw size={14} /> : <AlertTriangle size={14} />}
                       </button>

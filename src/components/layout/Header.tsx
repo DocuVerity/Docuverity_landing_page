@@ -63,9 +63,9 @@ export const Header: React.FC = () => {
 
           <a
             href="#contact"
-            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 min-h-[42px] rounded-full bg-gradient-to-r from-royal-600 via-royal-500 to-royal-600 bg-[length:200%_auto] text-white text-[13px] font-bold hover:shadow-[0_6px_20px_rgba(37,99,235,0.35)] hover:-translate-y-0.5 active:translate-y-0 transition-all btn-shine focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-500"
+            className="group hidden sm:inline-flex items-center gap-2 px-5 py-2.5 min-h-[42px] rounded-full bg-gradient-to-r from-royal-600 via-royal-500 to-royal-600 bg-[length:200%_auto] text-white text-[13px] font-bold border border-royal-400/40 shadow-[0_1px_2px_rgba(10,31,68,0.12),inset_0_1px_0_rgba(255,255,255,0.28),0_4px_16px_rgba(37,99,235,0.28)] hover:shadow-[0_8px_24px_rgba(37,99,235,0.45),inset_0_1px_0_rgba(255,255,255,0.4),0_0_0_1px_rgba(37,99,235,0.4)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985] transition-all btn-shine focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-500 select-none tracking-tight"
           >
-            Talk to our team <ArrowUpRight size={15} />
+            Talk to our team <ArrowUpRight size={15} className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </Container>
       </header>
