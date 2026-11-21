@@ -486,3 +486,4 @@ export const TeamDirectory: React.FC<TeamDirectoryProps> = ({
     </div>
   );
 };
+

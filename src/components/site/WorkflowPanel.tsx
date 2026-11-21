@@ -14,28 +14,31 @@ const stageIcons = [FileText, ScanText, BadgeCheck];
 export const WorkflowPanel: React.FC = () => {
   return (
     <div
-      className="bg-white rounded-[14px] border border-line shadow-[0_20px_50px_rgba(6,24,71,0.22)] overflow-hidden w-full max-w-[480px] mx-auto text-ink"
+      className="bg-white/95 backdrop-blur-xl rounded-[18px] border border-white/60 shadow-[0_24px_64px_rgba(6,14,36,0.35),0_0_0_1px_rgba(255,255,255,0.15)] overflow-hidden w-full max-w-[480px] mx-auto text-ink transition-transform duration-300 hover:scale-[1.01] hover:shadow-[0_32px_72px_rgba(6,14,36,0.45)]"
       aria-label="Claim verification workflow overview"
     >
-      <div className="p-5 sm:p-6 bg-[#FAFBFD] border-b border-line flex items-start justify-between gap-3">
+      {/* Top Header */}
+      <div className="p-5 sm:p-6 bg-gradient-to-b from-[#F8FAFD] to-white border-b border-line flex items-start justify-between gap-3">
         <div>
-          <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-brand-mid block mb-1">
+          <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-royal-600 block mb-1">
             {workflowPanel.kicker}
           </span>
           <h2 className="font-heading text-lg sm:text-xl font-extrabold text-ink leading-tight m-0">
             {workflowPanel.heading}
           </h2>
         </div>
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-accent-pale text-accent border border-accent/20 flex-shrink-0">
-          <span className="w-2 h-2 rounded-full bg-accent" />
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-royal-50 text-royal-600 border border-royal-200/80 shadow-sm flex-shrink-0">
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
           {workflowPanel.status}
         </span>
       </div>
 
-      <div className="p-5 sm:p-6">
-        <div className="flex flex-col gap-4 relative">
+      {/* Stages Body */}
+      <div className="p-5 sm:p-6 bg-white">
+        <div className="flex flex-col gap-3.5 relative">
+          {/* Vertical connecting line */}
           <div
-            className="absolute left-[19px] top-6 bottom-6 w-[2px] bg-line z-0"
+            className="absolute left-[21px] top-6 bottom-6 w-[2px] bg-gradient-to-b from-royal-400 via-royal-500 to-royal-300 z-0"
             aria-hidden="true"
           />
 
@@ -44,14 +47,14 @@ export const WorkflowPanel: React.FC = () => {
             return (
               <div
                 key={stage.title}
-                className="relative z-10 flex items-center justify-between gap-3 p-3 rounded-[10px] bg-soft border border-line/60"
+                className="relative z-10 flex items-center justify-between gap-3 p-3.5 rounded-[12px] bg-soft/70 border border-line/80 hover:border-royal-300 hover:bg-soft transition-all duration-200 group"
               >
                 <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded-[8px] bg-white border border-line grid place-items-center text-brand flex-shrink-0">
-                    <Icon size={19} strokeWidth={1.8} />
+                  <span className="w-10 h-10 rounded-[10px] bg-white border border-line grid place-items-center text-royal-600 shadow-sm flex-shrink-0 group-hover:scale-105 group-hover:border-royal-400 transition-all">
+                    <Icon size={19} strokeWidth={2} />
                   </span>
                   <div className="flex flex-col">
-                    <strong className="text-[13px] font-bold text-ink leading-snug">
+                    <strong className="text-[13px] font-bold text-ink leading-snug group-hover:text-royal-600 transition-colors">
                       {stage.title}
                     </strong>
                     <small className="text-[11px] text-muted">
@@ -59,23 +62,28 @@ export const WorkflowPanel: React.FC = () => {
                     </small>
                   </div>
                 </div>
-                <CheckCircle2 size={19} className="text-success flex-shrink-0" />
+                <div className="flex items-center gap-1 text-emerald-600 flex-shrink-0">
+                  <CheckCircle2 size={19} strokeWidth={2.2} />
+                </div>
               </div>
             );
           })}
         </div>
       </div>
 
-      <div className="px-5 py-3.5 bg-[#FAFBFD] border-t border-line flex items-center justify-between gap-3 text-xs">
+      {/* Footer */}
+      <div className="px-5 py-3.5 bg-gradient-to-b from-white to-[#F8FAFD] border-t border-line flex items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-2.5 text-muted">
-          <SlidersHorizontal size={16} className="text-brand-mid flex-shrink-0" />
+          <span className="w-7 h-7 rounded-full bg-royal-50 text-royal-600 grid place-items-center flex-shrink-0">
+            <SlidersHorizontal size={14} strokeWidth={2.2} />
+          </span>
           <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2">
             <strong className="text-ink font-bold">{workflowPanel.footerTitle}</strong>
             <span className="hidden sm:inline text-line">•</span>
-            <span className="text-[11px]">{workflowPanel.footerDetail}</span>
+            <span className="text-[11px] text-muted">{workflowPanel.footerDetail}</span>
           </div>
         </div>
-        <ChevronRight size={16} className="text-muted flex-shrink-0" />
+        <ChevronRight size={16} className="text-muted/60 flex-shrink-0" />
       </div>
     </div>
   );

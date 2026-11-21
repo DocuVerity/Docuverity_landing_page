@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 50" fill="none">
+  <defs>
+    <linearGradient id="logoShieldGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F2D5E"/>
+      <stop offset="100%" stop-color="#060E24"/>
+    </linearGradient>
+    <linearGradient id="logoDocGrad" x1="14" y1="10" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1F6FEB"/>
+    </linearGradient>
+    <linearGradient id="logoFoldGrad" x1="26" y1="10" x2="32" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93C5FD"/>
+      <stop offset="100%" stop-color="#60A5FA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Icon Mark (44x44) -->
+  <g transform="translate(3, 3)">
+    <rect width="44" height="44" rx="10" fill="url(#logoShieldGrad)"/>
+    <rect x="0.5" y="0.5" width="43" height="43" rx="9.5" stroke="#1F6FEB" stroke-opacity="0.35"/>
+    <!-- Outer D curve -->
+    <path d="M12 11H26C31 11 35 15 35 20V24C35 29 31 33 26 33H12V11Z" stroke="#60A5FA" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Folded document -->
+    <path d="M17 14.5H26.5L31.5 19.5V30H17V14.5Z" fill="url(#logoDocGrad)"/>
+    <path d="M26.5 14.5V19.5H31.5L26.5 14.5Z" fill="url(#logoFoldGrad)"/>
+    <!-- Checkmark -->
+    <path d="M21 22.5L23.5 25L28 19" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Typography -->
+  <text x="58" y="27" font-family="'Manrope', sans-serif" font-size="20" font-weight="800" letter-spacing="-0.02em">
+    <tspan fill="#0B1220">Docu</tspan><tspan fill="#1F6FEB">Verity</tspan>
+  </text>
+  <text x="59" y="39" font-family="'DM Sans', sans-serif" font-size="9" font-weight="700" letter-spacing="0.04em" fill="#465571">
+    AUTOMOTIVE VERIFICATION PLATFORM
+  </text>
+</svg>

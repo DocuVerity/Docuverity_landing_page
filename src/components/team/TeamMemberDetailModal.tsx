@@ -346,3 +346,4 @@ export const TeamMemberDetailModal: React.FC<TeamMemberDetailModalProps> = ({
     </div>
   );
 };
+

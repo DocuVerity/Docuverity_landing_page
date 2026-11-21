@@ -22,3 +22,4 @@ export interface TeamMember {
   certificateIds?: string[];
   isAutoImported?: boolean;
 }
+
