@@ -23,7 +23,7 @@ const capabilityIcons = [
 
 export const Capabilities: React.FC = () => {
   return (
-    <section id="capabilities" className="py-16 sm:py-24 bg-white relative">
+    <section id="capabilities" className="py-16 sm:py-24 relative">
       <Container>
         <SectionHeading
           eyebrow={capabilities.heading.eyebrow}
@@ -39,10 +39,10 @@ export const Capabilities: React.FC = () => {
                 key={item.title}
                 hoverable
                 foldedCorner
-                className={`p-7 sm:p-8 flex flex-col items-start group border border-line hover:border-royal-400/40 startup-card stagger-${idx + 1}`}
+                className={`p-7 sm:p-8 flex flex-col items-start group stagger-${idx + 1}`}
               >
-                {/* Gradient icon tile */}
-                <div className="w-12 h-12 rounded-[12px] bg-gradient-to-br from-royal-50 via-soft to-royal-100 border border-royal-200/60 text-royal-600 grid place-items-center mb-6 shadow-sm group-hover:scale-110 group-hover:rotate-1 group-hover:from-royal-600 group-hover:to-royal-500 group-hover:text-white group-hover:shadow-[0_8px_20px_rgba(37,99,235,0.25)] transition-all duration-300">
+                {/* Frosted icon tile */}
+                <div className="w-12 h-12 rounded-[12px] bg-gradient-to-br from-white via-royal-50 to-royal-100/80 border border-white text-royal-600 grid place-items-center mb-6 shadow-[0_4px_14px_rgba(18,96,245,0.1),inset_0_1px_0_#ffffff] group-hover:scale-110 group-hover:from-[#1260F5] group-hover:to-[#0757E8] group-hover:text-white transition-all duration-200">
                   <Icon size={22} strokeWidth={2} />
                 </div>
 

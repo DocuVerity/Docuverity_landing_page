@@ -7,9 +7,12 @@ const stripIcons = [Layers3, FileSearch, Network, Settings2];
 
 export const CapabilityStrip: React.FC = () => {
   return (
-    <section className="bg-gradient-to-b from-white to-soft border-b border-line py-8" aria-label="Platform flexibility">
+    <section
+      className="bg-white/60 backdrop-blur-md border-b border-white/80 py-7 shadow-[0_4px_24px_rgba(9,35,66,0.04)] relative z-10"
+      aria-label="Platform flexibility"
+    >
       <Container>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 divide-y lg:divide-y-0 lg:divide-x divide-line">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 divide-y lg:divide-y-0 lg:divide-x divide-royal-200/50">
           {capabilityStrip.map((item, idx) => {
             const Icon = stripIcons[idx];
             return (
@@ -19,7 +22,7 @@ export const CapabilityStrip: React.FC = () => {
                   idx > 0 ? 'lg:pl-6' : ''
                 } group`}
               >
-                <span className="w-11 h-11 rounded-[12px] bg-white border border-line shadow-sm grid place-items-center text-royal-600 flex-shrink-0 group-hover:border-royal-400 group-hover:scale-105 transition-all">
+                <span className="w-11 h-11 rounded-[12px] bg-white/90 border border-white shadow-[0_2px_10px_rgba(18,96,245,0.08),inset_0_1px_0_#ffffff] grid place-items-center text-royal-600 flex-shrink-0 group-hover:border-royal-400/50 group-hover:scale-105 transition-transform duration-200">
                   <Icon size={20} strokeWidth={2} />
                 </span>
                 <div className="flex flex-col">

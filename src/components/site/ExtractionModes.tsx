@@ -7,7 +7,7 @@ import { extraction } from '../../content';
 
 export const ExtractionModes: React.FC = () => {
   return (
-    <section id="extraction" className="py-16 sm:py-24 bg-white border-b border-line">
+    <section id="extraction" className="py-16 sm:py-24 border-b border-white/70 relative">
       <Container>
         <SectionHeading
           eyebrow={extraction.heading.eyebrow}
@@ -25,14 +25,14 @@ export const ExtractionModes: React.FC = () => {
                 key={mode.tag}
                 hoverable
                 foldedCorner
-                className={`p-7 sm:p-9 flex flex-col justify-between group border border-line hover:border-royal-400/40 startup-card stagger-${idx + 1}`}
+                className={`p-7 sm:p-9 flex flex-col justify-between group stagger-${idx + 1}`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <span className="w-13 h-13 rounded-[12px] bg-gradient-to-br from-royal-50 via-soft to-royal-100 border border-royal-200/60 text-royal-600 grid place-items-center shadow-sm group-hover:scale-110 group-hover:rotate-1 group-hover:border-royal-400 group-hover:shadow-[0_8px_20px_rgba(37,99,235,0.2)] transition-all">
+                    <span className="w-13 h-13 rounded-[12px] bg-gradient-to-br from-white via-royal-50 to-royal-100/80 border border-white text-royal-600 grid place-items-center shadow-[0_4px_14px_rgba(18,96,245,0.1),inset_0_1px_0_#ffffff] group-hover:scale-110 group-hover:from-[#1260F5] group-hover:to-[#0757E8] group-hover:text-white transition-all duration-200">
                       <Icon size={24} strokeWidth={2} />
                     </span>
-                    <span className="px-3 py-1 rounded-full text-xs font-heading font-extrabold bg-royal-50 text-royal-600 border border-royal-200 group-hover:bg-royal-500 group-hover:text-white transition-colors">
+                    <span className="px-3.5 py-1 rounded-full text-xs font-heading font-extrabold bg-white/85 text-royal-600 border border-white shadow-xs group-hover:bg-royal-500 group-hover:text-white transition-colors">
                       {mode.tag}
                     </span>
                   </div>
@@ -48,7 +48,7 @@ export const ExtractionModes: React.FC = () => {
                   </p>
                 </div>
 
-                <ul className="space-y-3 border-t border-line/70 pt-6 text-xs sm:text-[13px] text-ink font-medium">
+                <ul className="space-y-3 border-t border-white/80 pt-6 text-xs sm:text-[13px] text-ink font-medium">
                   {mode.points.map((point) => (
                     <li key={point} className="flex items-start gap-2.5">
                       <CheckCircle2 size={16} className="text-royal-500 flex-shrink-0 mt-0.5" />

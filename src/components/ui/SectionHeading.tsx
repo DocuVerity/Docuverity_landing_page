@@ -27,10 +27,10 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
     >
       <div className={`inline-flex items-center gap-2 mb-3.5 ${isCenter ? 'justify-center' : ''}`}>
         <span
-          className={`font-heading text-[11px] font-extrabold uppercase tracking-[0.14em] px-3 py-1 rounded-full border ${
+          className={`font-heading text-[11px] font-extrabold uppercase tracking-[0.14em] px-3.5 py-1 rounded-full border shadow-xs ${
             dark
-              ? 'bg-royal-500/15 text-royal-300 border-royal-400/25'
-              : 'bg-royal-50 text-royal-600 border-royal-200'
+              ? 'bg-white/[0.08] text-royal-300 border-white/15'
+              : 'bg-white/75 text-royal-600 border-white/90 shadow-[0_2px_10px_rgba(18,96,245,0.08)]'
           }`}
         >
           {eyebrow}
@@ -48,7 +48,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       <p
         className={`text-sm sm:text-base leading-relaxed mt-4 max-w-[660px] ${
           isCenter ? 'mx-auto' : ''
-        } ${dark ? 'text-blue-100/70' : 'text-muted'}`}
+        } ${dark ? 'text-blue-100/75' : 'text-muted'}`}
       >
         {description}
       </p>

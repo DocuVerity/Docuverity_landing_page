@@ -15,7 +15,7 @@ const useCaseIcons = [FileCheck2, ArrowDownRight, Building2, CircleDollarSign];
 
 export const UseCases: React.FC = () => {
   return (
-    <section id="use-cases" className="py-16 sm:py-24 bg-soft border-b border-line">
+    <section id="use-cases" className="py-16 sm:py-24 bg-white/30 border-b border-white/70 relative">
       <Container>
         <SectionHeading
           eyebrow={useCases.heading.eyebrow}
@@ -31,9 +31,9 @@ export const UseCases: React.FC = () => {
                 key={item.title}
                 hoverable
                 foldedCorner
-                className={`p-6 sm:p-7 flex flex-col items-start group border border-line hover:border-royal-400/40 startup-card stagger-${idx + 1}`}
+                className={`p-6 sm:p-7 flex flex-col items-start group stagger-${idx + 1}`}
               >
-                <div className="w-12 h-12 rounded-[12px] bg-gradient-to-br from-white to-royal-50 border border-royal-200/70 text-royal-600 grid place-items-center mb-5 shadow-xs group-hover:scale-110 group-hover:rotate-1 group-hover:border-royal-400 group-hover:shadow-[0_8px_20px_rgba(37,99,235,0.2)] transition-all">
+                <div className="w-12 h-12 rounded-[12px] bg-gradient-to-br from-white via-royal-50 to-royal-100/80 border border-white text-royal-600 grid place-items-center mb-5 shadow-[0_4px_14px_rgba(18,96,245,0.1),inset_0_1px_0_#ffffff] group-hover:scale-110 group-hover:from-[#1260F5] group-hover:to-[#0757E8] group-hover:text-white transition-all duration-200">
                   <Icon size={22} strokeWidth={2} />
                 </div>
                 <h3 className="font-heading text-base font-extrabold text-ink mb-2 group-hover:text-royal-600 transition-colors">
@@ -50,9 +50,9 @@ export const UseCases: React.FC = () => {
         <div className="flex justify-center">
           <a
             href={useCases.cta.href}
-            className="inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-gradient-to-r from-royal-600 via-royal-500 to-royal-600 bg-[length:200%_auto] text-white font-bold text-sm hover:shadow-[0_8px_24px_rgba(37,99,235,0.35)] hover:-translate-y-0.5 active:translate-y-0 transition-all btn-shine"
+            className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-gradient-to-r from-[#1260F5] via-[#0757E8] to-[#1260F5] text-white font-bold text-sm border border-royal-400/50 shadow-[0_4px_18px_rgba(18,96,245,0.32),inset_0_1px_0_rgba(255,255,255,0.3)] hover:shadow-[0_10px_28px_rgba(18,96,245,0.42)] btn-shine"
           >
-            {useCases.cta.label} <ArrowUpRight size={17} />
+            {useCases.cta.label} <ArrowUpRight size={17} className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>
       </Container>

@@ -12,12 +12,12 @@ import { Contact } from '../components/site/Contact';
 
 export const Home: React.FC = () => {
   useEffect(() => {
-    // Scroll reveal observer for subtle fade-up transitions
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
           }
         });
       },
@@ -34,28 +34,32 @@ export const Home: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white selection:bg-royal-500 selection:text-white">
+    <div className="min-h-screen flex flex-col ambient-light-canvas selection:bg-royal-500 selection:text-white relative">
       <Header />
       <main className="flex-1">
         <Hero />
-        <CapabilityStrip />
-        <div className="reveal">
-          <Capabilities />
-        </div>
-        <div className="reveal">
-          <Workflow />
+        <div className="relative dot-grid-light">
+          <CapabilityStrip />
+          <div className="reveal">
+            <Capabilities />
+          </div>
+          <div className="reveal">
+            <Workflow />
+          </div>
         </div>
         <div className="reveal">
           <Performance />
         </div>
-        <div className="reveal">
-          <ExtractionModes />
-        </div>
-        <div className="reveal">
-          <UseCases />
-        </div>
-        <div className="reveal">
-          <Contact />
+        <div className="relative dot-grid-light">
+          <div className="reveal">
+            <ExtractionModes />
+          </div>
+          <div className="reveal">
+            <UseCases />
+          </div>
+          <div className="reveal">
+            <Contact />
+          </div>
         </div>
       </main>
       <Footer />

@@ -14,10 +14,8 @@ export const Card: React.FC<CardProps> = ({
 }) => {
   return (
     <div
-      className={`relative bg-white border border-line rounded-card shadow-card transition-all duration-300 ${
-        hoverable
-          ? 'hover:-translate-y-1 hover:border-royal-400/40 hover:shadow-card-hover'
-          : ''
+      className={`relative rounded-card glass-surface ${
+        hoverable ? 'glass-surface-hover' : ''
       } ${foldedCorner ? 'folded-corner' : ''} ${className}`}
       {...props}
     >

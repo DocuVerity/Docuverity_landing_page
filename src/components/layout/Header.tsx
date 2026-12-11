@@ -20,14 +20,14 @@ export const Header: React.FC = () => {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
+        className={`sticky top-0 z-50 transition-colors duration-200 ${
           scrolled
-            ? 'glass-header shadow-[0_4px_24px_rgba(10,31,68,0.08)] border-b border-line/80'
-            : 'bg-white/90 backdrop-blur-md border-b border-line/50'
+            ? 'glass-header shadow-[0_6px_28px_rgba(7,17,31,0.08)] border-b border-white/70'
+            : 'bg-white/85 backdrop-blur-md border-b border-line/60'
         }`}
       >
-        {/* Subtle top gradient hairline */}
-        <div className="h-[2px] w-full bg-gradient-to-r from-navy-900 via-royal-500 to-royal-400" />
+        {/* Subtle top logo-gradient hairline */}
+        <div className="h-[2px] w-full bg-gradient-to-r from-[#0B2A50] via-[#1260F5] to-[#0757E8]" />
 
         <Container className="h-[68px] sm:h-[74px] flex items-center justify-between gap-4">
           <a
