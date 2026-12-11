@@ -235,86 +235,6 @@ body {
   transform: translateY(0px) scale(0.985);
 }
 
-/* ===== Micro Action Icon Buttons (Tables, Toolbars) ===== */
-.action-icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 1px 2px rgba(10, 31, 68, 0.04), inset 0 1px 0 #FFFFFF;
-  color: var(--ink);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-}
-.action-icon-btn:hover {
-  transform: translateY(-1.5px);
-  border-color: rgba(37, 99, 235, 0.45);
-  background: #FFFFFF;
-  color: var(--royal-blue);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.14), inset 0 1px 0 #FFFFFF;
-}
-.action-icon-btn:active {
-  transform: translateY(0) scale(0.95);
-  background: #F1F5F9;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
-}
-
-/* Danger / Revoke Action Icon Button */
-.action-icon-btn-danger {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFF1F2 100%);
-  border: 1px solid #FECDD3;
-  box-shadow: 0 1px 2px rgba(225, 29, 72, 0.05), inset 0 1px 0 #FFFFFF;
-  color: #BE123C;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-}
-.action-icon-btn-danger:hover {
-  transform: translateY(-1.5px);
-  border-color: #F43F5E;
-  background: #FFE4E6;
-  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.16), inset 0 1px 0 #FFFFFF;
-}
-.action-icon-btn-danger:active {
-  transform: translateY(0) scale(0.95);
-  background: #FECDD3;
-}
-
-/* Success / Restore Action Icon Button */
-.action-icon-btn-success {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF4 100%);
-  border: 1px solid #BBF7D0;
-  box-shadow: 0 1px 2px rgba(22, 101, 52, 0.05), inset 0 1px 0 #FFFFFF;
-  color: #166534;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-}
-.action-icon-btn-success:hover {
-  transform: translateY(-1.5px);
-  border-color: #4ADE80;
-  background: #DCFCE7;
-  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.16), inset 0 1px 0 #FFFFFF;
-}
-.action-icon-btn-success:active {
-  transform: translateY(0) scale(0.95);
-  background: #BBF7D0;
-}
-
 /* ===== Folded corner ===== */
 .folded-corner { position: relative; overflow: hidden; }
 .folded-corner::before {
@@ -366,9 +286,4 @@ body {
 @media print {
   .no-print { display: none !important; }
   body { background: transparent !important; }
-}
-.certificate-capture-root.static * {
-  animation: none !important;
-  transition: none !important;
-  transform: none !important;
 }

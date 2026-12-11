@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Container } from './Container';
 import { footer } from '../../content';
 import { BrandLogo } from '../ui/BrandLogo';
@@ -20,7 +19,7 @@ export const Footer: React.FC = () => {
       />
 
       <Container className="relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 pb-12 border-b border-white/10">
           <div>
             <a
               href="#home"
@@ -34,7 +33,7 @@ export const Footer: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex flex-col gap-2.5 md:items-center">
+          <div className="flex flex-col gap-2.5 md:items-end">
             <span className="text-[11px] font-bold uppercase tracking-wider text-royal-300/60 mb-1">
               Navigation
             </span>
@@ -47,18 +46,6 @@ export const Footer: React.FC = () => {
                 {label}
               </a>
             ))}
-          </div>
-
-          <div className="flex flex-col gap-2.5 md:items-end">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-royal-300/60 mb-1">
-              Access
-            </span>
-            <Link
-              to="/login"
-              className="text-xs text-blue-100/80 hover:text-white transition-colors py-0.5 hover:translate-x-0.5 transform duration-150"
-            >
-              Login
-            </Link>
           </div>
         </div>
 
