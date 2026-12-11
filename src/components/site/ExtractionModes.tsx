@@ -7,7 +7,7 @@ import { extraction } from '../../content';
 
 export const ExtractionModes: React.FC = () => {
   return (
-    <section id="extraction" className="py-16 sm:py-24 border-b border-white/70 relative">
+    <section id="extraction" className="py-16 sm:py-24 border-b border-white/60 relative">
       <Container>
         <SectionHeading
           eyebrow={extraction.heading.eyebrow}
@@ -29,10 +29,10 @@ export const ExtractionModes: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <span className="w-13 h-13 rounded-[12px] bg-gradient-to-br from-white via-royal-50 to-royal-100/80 border border-white text-royal-600 grid place-items-center shadow-[0_4px_14px_rgba(18,96,245,0.1),inset_0_1px_0_#ffffff] group-hover:scale-110 group-hover:from-[#1260F5] group-hover:to-[#0757E8] group-hover:text-white transition-all duration-200">
+                    <span className="w-13 h-13 rounded-[14px] bg-white/85 border border-white text-royal-600 grid place-items-center shadow-[0_6px_18px_rgba(18,96,245,0.10),inset_0_1px_0_#ffffff] group-hover:scale-110 group-hover:bg-gradient-to-br group-hover:from-[#1260F5] group-hover:to-[#0757E8] group-hover:text-white transition-all duration-300">
                       <Icon size={24} strokeWidth={2} />
                     </span>
-                    <span className="px-3.5 py-1 rounded-full text-xs font-heading font-extrabold bg-white/85 text-royal-600 border border-white shadow-xs group-hover:bg-royal-500 group-hover:text-white transition-colors">
+                    <span className="px-3.5 py-1 rounded-full text-xs font-heading font-extrabold bg-white/85 text-royal-600 border border-white shadow-xs group-hover:bg-royal-500 group-hover:text-white transition-colors duration-200">
                       {mode.tag}
                     </span>
                   </div>

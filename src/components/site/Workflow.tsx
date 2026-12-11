@@ -14,7 +14,7 @@ const stepIcons = [FileText, ScanText, BadgeCheck, GitBranch, ClipboardCheck];
 
 export const Workflow: React.FC = () => {
   return (
-    <section id="workflow" className="py-16 sm:py-24 border-y border-white/70 bg-white/35 relative overflow-hidden">
+    <section id="workflow" className="py-16 sm:py-24 border-y border-white/60 bg-white/20 relative overflow-hidden">
       <Container className="relative z-10">
         <SectionHeading
           eyebrow={workflow.heading.eyebrow}
@@ -29,10 +29,10 @@ export const Workflow: React.FC = () => {
             return (
               <div
                 key={step.number}
-                className={`flex flex-col p-5 rounded-[18px] glass-surface glass-surface-hover group stagger-${idx + 1}`}
+                className={`flex flex-col p-5 rounded-[22px] apple-glass-light apple-glass-hover group stagger-${idx + 1}`}
               >
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="font-heading text-xs font-extrabold text-royal-600 bg-white/90 border border-white px-2.5 py-0.5 rounded-full shadow-xs tracking-wider group-hover:bg-royal-50 transition-colors">
+                  <span className="font-heading text-xs font-extrabold text-royal-600 bg-white/90 border border-white px-2.5 py-0.5 rounded-full shadow-xs tracking-wider group-hover:scale-105 transition-transform duration-200">
                     {step.number}
                   </span>
                   {idx < workflow.steps.length - 1 && (
@@ -42,7 +42,7 @@ export const Workflow: React.FC = () => {
                   )}
                 </div>
 
-                <div className="w-12 h-12 rounded-[13px] bg-gradient-to-br from-white to-royal-50 border border-white text-royal-600 grid place-items-center mb-4 shadow-[0_4px_14px_rgba(18,96,245,0.1),inset_0_1px_0_#ffffff] group-hover:scale-110 group-hover:from-[#1260F5] group-hover:to-[#0757E8] group-hover:text-white transition-all duration-200">
+                <div className="w-12 h-12 rounded-[14px] bg-white/85 border border-white text-royal-600 grid place-items-center mb-4 shadow-[0_6px_18px_rgba(18,96,245,0.10),inset_0_1px_0_#ffffff] group-hover:scale-110 group-hover:bg-gradient-to-br group-hover:from-[#1260F5] group-hover:to-[#0757E8] group-hover:text-white transition-all duration-300">
                   <Icon size={22} strokeWidth={2} />
                 </div>
 
@@ -69,13 +69,13 @@ export const Workflow: React.FC = () => {
             return (
               <div
                 key={step.number}
-                className="relative z-10 flex items-start gap-4 p-4 rounded-[16px] glass-surface group"
+                className="relative z-10 flex items-start gap-4 p-4 rounded-[20px] apple-glass-light group"
               >
                 <div className="flex flex-col items-center flex-shrink-0">
-                  <span className="w-11 h-11 rounded-[12px] bg-white/90 border border-white text-royal-600 grid place-items-center shadow-xs">
+                  <span className="w-11 h-11 rounded-[13px] bg-white/90 border border-white text-royal-600 grid place-items-center shadow-xs">
                     <Icon size={20} strokeWidth={2} />
                   </span>
-                  <span className="font-heading text-[10px] font-extrabold text-royal-600 tracking-wider mt-1.5 px-2 py-0.5 bg-white/90 rounded-full border border-royal-100">
+                  <span className="font-heading text-[10px] font-extrabold text-royal-600 tracking-wider mt-1.5 px-2 py-0.5 bg-white/90 rounded-full border border-white">
                     {step.number}
                   </span>
                 </div>

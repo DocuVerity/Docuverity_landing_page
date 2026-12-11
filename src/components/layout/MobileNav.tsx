@@ -30,32 +30,32 @@ export const MobileNav: React.FC<MobileNavProps> = ({ isOpen, onClose, navigatio
   return (
     <>
       <div
-        className="fixed inset-0 top-[68px] sm:top-[74px] bg-navy-950/60 backdrop-blur-md z-40 transition-opacity"
+        className="fixed inset-0 top-[70px] bg-navy-950/50 backdrop-blur-md z-40 transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
       <nav
         ref={navRef}
-        className="fixed top-[68px] sm:top-[74px] left-0 right-0 bg-white/95 backdrop-blur-xl border-b border-line shadow-[0_20px_48px_rgba(10,31,68,0.16)] z-50 p-6 flex flex-col gap-2 animate-fade-in-up"
+        className="fixed top-[78px] left-3 right-3 rounded-[24px] apple-glass-nav z-50 p-5 flex flex-col gap-2 animate-fade-in-up"
         aria-label="Mobile Navigation"
       >
-        <div className="flex flex-col divide-y divide-line/60">
+        <div className="flex flex-col gap-1">
           {navigation.map(({ label, href }) => (
             <a
               key={label}
               href={href}
               onClick={onClose}
-              className="flex items-center justify-between min-h-[50px] px-3 text-[16px] font-bold text-ink hover:text-royal-600 hover:bg-soft rounded-lg transition-all"
+              className="flex items-center justify-between min-h-[48px] px-4 text-[15px] font-bold text-ink hover:text-royal-600 hover:bg-white/80 rounded-2xl transition-all"
             >
               <span>{label}</span>
-              <span className="text-muted/40 font-mono text-xs">→</span>
+              <span className="text-muted/50 font-mono text-xs">→</span>
             </a>
           ))}
         </div>
         <a
           href="#contact"
           onClick={onClose}
-          className="mt-4 flex items-center justify-center gap-2 min-h-[48px] w-full rounded-full bg-gradient-to-r from-royal-600 via-royal-500 to-royal-600 text-white font-bold text-[15px] hover:shadow-button transition-all btn-shine"
+          className="mt-2 flex items-center justify-center gap-2 min-h-[48px] w-full rounded-full bg-gradient-to-r from-[#1260F5] via-[#0757E8] to-[#1260F5] text-white font-bold text-[15px] shadow-[0_6px_20px_rgba(18,96,245,0.35),inset_0_1px_0_rgba(255,255,255,0.3)] btn-shine"
         >
           Talk to our team <ArrowUpRight size={17} />
         </a>

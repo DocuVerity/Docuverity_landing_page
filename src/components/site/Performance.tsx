@@ -6,7 +6,7 @@ import { performance } from '../../content';
 
 export const Performance: React.FC = () => {
   return (
-    <section id="performance" className="py-16 sm:py-24 ambient-navy-canvas text-white relative overflow-hidden">
+    <section id="performance" className="py-16 sm:py-24 ambient-apple-navy text-white relative overflow-hidden">
       {/* Subtle architectural dot grid */}
       <div className="absolute inset-0 dot-grid opacity-25 pointer-events-none" aria-hidden="true" />
 
@@ -18,11 +18,11 @@ export const Performance: React.FC = () => {
           dark
         />
 
-        {/* Desktop Frosted Dark Glass Table (>= 640px) */}
-        <div className="hidden sm:block rounded-[18px] glass-dark overflow-hidden mb-8">
+        {/* Desktop Apple Dark Glass Table (>= 640px) */}
+        <div className="hidden sm:block rounded-[24px] apple-glass-dark mb-8">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-white/10 text-xs font-heading font-extrabold text-blue-200/90 bg-white/[0.04]">
+              <tr className="border-b border-white/15 text-xs font-heading font-extrabold text-blue-200/90 bg-white/[0.05]">
                 <th className="py-4.5 px-6 w-1/3">{performance.columns[0]}</th>
                 <th className="py-4.5 px-6 w-1/3 text-blue-200/70">{performance.columns[1]}</th>
                 <th className="py-4.5 px-6 w-1/3 bg-[#1260F5]/25 text-white border-l border-r border-royal-400/50 font-bold relative">
@@ -36,11 +36,11 @@ export const Performance: React.FC = () => {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.06] text-[13px]">
+            <tbody className="divide-y divide-white/[0.07] text-[13px]">
               {performance.comparisonRows.map(([measure, manual, software], idx) => (
                 <tr
                   key={measure}
-                  className={`hover:bg-white/[0.05] transition-colors ${
+                  className={`hover:bg-white/[0.06] transition-colors duration-200 ${
                     idx % 2 === 0 ? 'bg-transparent' : 'bg-white/[0.02]'
                   }`}
                 >
@@ -65,9 +65,9 @@ export const Performance: React.FC = () => {
           {performance.comparisonRows.map(([measure, manual, software]) => (
             <div
               key={measure}
-              className="p-5 rounded-[16px] glass-dark"
+              className="p-5 rounded-[20px] apple-glass-dark"
             >
-              <h4 className="font-heading text-sm font-bold text-white mb-3 pb-2.5 border-b border-white/10">
+              <h4 className="font-heading text-sm font-bold text-white mb-3 pb-2.5 border-b border-white/15">
                 {measure}
               </h4>
               <div className="space-y-2.5 text-xs">
@@ -77,7 +77,7 @@ export const Performance: React.FC = () => {
                   </span>
                   <span className="text-blue-100/75 font-medium">{manual}</span>
                 </div>
-                <div className="p-3 rounded-[10px] bg-[#1260F5]/20 border border-royal-400/35">
+                <div className="p-3 rounded-[12px] bg-[#1260F5]/20 border border-royal-400/40">
                   <span className="text-royal-300 block text-[11px] font-bold uppercase tracking-wider mb-0.5">
                     {performance.columns[2]}
                   </span>
@@ -89,7 +89,7 @@ export const Performance: React.FC = () => {
         </div>
 
         {/* Tested Results Note */}
-        <div className="p-5 sm:p-6 glass-dark rounded-[16px] flex items-start gap-4">
+        <div className="p-5 sm:p-6 apple-glass-dark rounded-[20px] flex items-start gap-4">
           <div className="w-10 h-10 rounded-full bg-royal-500/25 text-royal-300 grid place-items-center flex-shrink-0 border border-royal-400/35 mt-0.5">
             <Gauge size={20} aria-hidden="true" />
           </div>

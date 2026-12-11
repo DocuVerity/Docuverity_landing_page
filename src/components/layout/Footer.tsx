@@ -5,9 +5,9 @@ import { BrandLogo } from '../ui/BrandLogo';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="relative ambient-navy-canvas text-white border-t border-white/10 pt-16 pb-12 overflow-hidden">
-      {/* Top gradient hairline */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-royal-500/70 to-transparent" />
+    <footer className="relative ambient-apple-navy text-white border-t border-white/15 pt-16 pb-12 overflow-hidden">
+      {/* Top specular highlight */}
+      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-royal-400/70 to-transparent" />
 
       {/* Subtle background grid pattern */}
       <div className="absolute inset-0 dot-grid opacity-25 pointer-events-none" aria-hidden="true" />
@@ -17,7 +17,7 @@ export const Footer: React.FC = () => {
           <div>
             <a
               href="#home"
-              className="inline-block mb-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-400 rounded-full"
+              className="inline-block mb-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-royal-400 rounded-full transition-transform duration-200 hover:scale-[1.02]"
               aria-label="DocuVerity home"
             >
               <BrandLogo variant="on-navy" height={38} />
@@ -35,7 +35,7 @@ export const Footer: React.FC = () => {
               <a
                 key={label}
                 href={href}
-                className="text-xs text-blue-100/80 hover:text-white transition-colors py-0.5 hover:translate-x-0.5 transform duration-150"
+                className="text-xs text-blue-100/80 hover:text-white transition-all py-0.5 hover:translate-x-0.5 transform duration-200"
               >
                 {label}
               </a>

@@ -41,8 +41,8 @@ export const Capabilities: React.FC = () => {
                 foldedCorner
                 className={`p-7 sm:p-8 flex flex-col items-start group stagger-${idx + 1}`}
               >
-                {/* Frosted icon tile */}
-                <div className="w-12 h-12 rounded-[12px] bg-gradient-to-br from-white via-royal-50 to-royal-100/80 border border-white text-royal-600 grid place-items-center mb-6 shadow-[0_4px_14px_rgba(18,96,245,0.1),inset_0_1px_0_#ffffff] group-hover:scale-110 group-hover:from-[#1260F5] group-hover:to-[#0757E8] group-hover:text-white transition-all duration-200">
+                {/* Frosted Apple glass icon tile */}
+                <div className="w-12 h-12 rounded-[14px] bg-white/85 border border-white text-royal-600 grid place-items-center mb-6 shadow-[0_6px_18px_rgba(18,96,245,0.10),inset_0_1px_0_#ffffff] group-hover:scale-110 group-hover:bg-gradient-to-br group-hover:from-[#1260F5] group-hover:to-[#0757E8] group-hover:text-white transition-all duration-300">
                   <Icon size={22} strokeWidth={2} />
                 </div>
 

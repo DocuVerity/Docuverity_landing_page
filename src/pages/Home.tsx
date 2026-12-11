@@ -34,7 +34,7 @@ export const Home: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col ambient-light-canvas selection:bg-royal-500 selection:text-white relative">
+    <div className="min-h-screen flex flex-col ambient-apple-light selection:bg-royal-500 selection:text-white relative">
       <Header />
       <main className="flex-1">
         <Hero />

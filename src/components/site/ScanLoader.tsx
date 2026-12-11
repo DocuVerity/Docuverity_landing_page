@@ -78,8 +78,8 @@ export const ScanLoader: React.FC<ScanLoaderProps> = ({
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex items-center justify-center ambient-navy-canvas transition-all duration-300 ${
-        phase === 'exiting' ? 'opacity-0 scale-[1.01] pointer-events-none' : 'opacity-100'
+      className={`fixed inset-0 z-[100] flex items-center justify-center ambient-apple-navy transition-all duration-300 ${
+        phase === 'exiting' ? 'opacity-0 scale-[1.015] pointer-events-none' : 'opacity-100'
       }`}
       role="status"
       aria-live="polite"
@@ -88,8 +88,8 @@ export const ScanLoader: React.FC<ScanLoaderProps> = ({
       {/* Architectural dot grid */}
       <div className="absolute inset-0 dot-grid opacity-30 pointer-events-none" aria-hidden="true" />
 
-      {/* Center Frosted Glass Scanner Card */}
-      <div className="relative z-10 w-[264px] sm:w-[292px] rounded-[22px] p-7 glass-dark flex flex-col items-center text-center">
+      {/* Center Apple Liquid Glass Scanner Card */}
+      <div className="relative z-10 w-[264px] sm:w-[296px] rounded-[26px] p-7 apple-glass-dark flex flex-col items-center text-center">
         {/* Document Silhouette (Logo geometry inspired) */}
         <div
           className={`relative w-[92px] h-[112px] rounded-[14px] overflow-hidden border transition-all duration-300 mb-5 ${
