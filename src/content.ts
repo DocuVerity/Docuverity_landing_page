@@ -258,7 +258,6 @@ export const team = {
       name: 'Zainuddin Fatakdawala',
       initials: 'ZF',
       role: 'Founder',
-      department: 'Operations',
       email: 'zainuddinf@docuverity.me',
     },
     {
@@ -271,14 +270,12 @@ export const team = {
       name: 'Harsh Doshi',
       initials: 'HD',
       role: 'Founder',
-      department: 'Finance',
       email: 'harsh21doshi@docuverity.me',
     },
     {
       name: 'Sarat Krishnsai Alane',
       initials: 'SA',
       role: 'Founder',
-      department: 'Engineering',
       email: 'saratalane@docuverity.me',
     },
   ] as TeamMemberItem[],
