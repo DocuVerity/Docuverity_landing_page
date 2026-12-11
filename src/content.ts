@@ -258,12 +258,14 @@ export const team = {
       name: 'Zainuddin Fatakdawala',
       initials: 'ZF',
       role: 'Founder',
+      department: 'Operations',
       email: 'zainuddinf@docuverity.me',
     },
     {
       name: 'Asmit Dash',
       initials: 'AD',
       role: 'Founder',
+      department: 'Operations',
       email: 'asmitdash@docuverity.me',
     },
     {
