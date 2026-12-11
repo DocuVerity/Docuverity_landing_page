@@ -290,19 +290,24 @@ body {
     transform: translate3d(0, 0, 0);
     opacity: 0;
   }
-  15% {
+  10% {
     opacity: 1;
   }
-  85% {
+  48% {
+    transform: translate3d(0, 96px, 0);
+    opacity: 1;
+  }
+  90% {
+    transform: translate3d(0, 4px, 0);
     opacity: 1;
   }
   100% {
-    transform: translate3d(0, 96px, 0);
+    transform: translate3d(0, 0, 0);
     opacity: 0;
   }
 }
 .animate-scan-sweep {
-  animation: scanSweep 0.78s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: scanSweep 1.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 /* ===== Gentle Apple Floating Keyframes (GPU transform only) ===== */

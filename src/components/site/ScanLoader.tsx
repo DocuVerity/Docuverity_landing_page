@@ -28,7 +28,7 @@ export const ScanLoader: React.FC<ScanLoaderProps> = ({
     }
 
     let cancelled = false;
-    const minScanMs = 740;
+    const minScanMs = 1450;
     const startTime = performance.now();
 
     const waitForLoad = new Promise<void>((resolve) => {
@@ -56,13 +56,13 @@ export const ScanLoader: React.FC<ScanLoaderProps> = ({
       exitTimer = window.setTimeout(() => {
         if (cancelled) return;
         setPhase('exiting');
-      }, 420);
+      }, 850);
 
       doneTimer = window.setTimeout(() => {
         if (cancelled) return;
         setPhase('done');
         onComplete?.();
-      }, 720);
+      }, 1250);
     });
 
     return () => {
@@ -78,7 +78,7 @@ export const ScanLoader: React.FC<ScanLoaderProps> = ({
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex items-center justify-center ambient-apple-navy transition-all duration-300 ${
+      className={`fixed inset-0 z-[100] flex items-center justify-center ambient-apple-navy transition-all duration-[400ms] ${
         phase === 'exiting' ? 'opacity-0 scale-[1.015] pointer-events-none' : 'opacity-100'
       }`}
       role="status"
