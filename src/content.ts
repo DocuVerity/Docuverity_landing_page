@@ -27,11 +27,20 @@ export interface UseCaseItem {
   description: string;
 }
 
+export interface TeamMemberItem {
+  name: string;
+  initials: string;
+  role: string;
+  department?: string;
+  email: string;
+}
+
 export const navigation: NavItem[] = [
   { label: 'Capabilities', href: '#capabilities' },
   { label: 'Workflow', href: '#workflow' },
   { label: 'Performance', href: '#performance' },
   { label: 'Use cases', href: '#use-cases' },
+  { label: 'Team', href: '#team' },
 ];
 
 export const hero = {
@@ -237,6 +246,44 @@ export const useCases = {
   },
 };
 
+export const team = {
+  heading: {
+    eyebrow: 'Team',
+    title: 'The team behind DocuVerity',
+    description:
+      'Built by founders focused on configurable automotive document extraction, verification rules, and reliable claim operations.',
+  },
+  members: [
+    {
+      name: 'Zainuddin Fatakdawala',
+      initials: 'ZF',
+      role: 'Founder',
+      department: 'Operations',
+      email: 'zainuddinf@docuverity.me',
+    },
+    {
+      name: 'Asmit Dash',
+      initials: 'AD',
+      role: 'Founder',
+      email: 'asmitdash@docuverity.me',
+    },
+    {
+      name: 'Harsh Doshi',
+      initials: 'HD',
+      role: 'Founder',
+      department: 'Finance',
+      email: 'harsh21doshi@docuverity.me',
+    },
+    {
+      name: 'Sarat Krishnsai Alane',
+      initials: 'SA',
+      role: 'Founder',
+      department: 'Engineering',
+      email: 'saratalane@docuverity.me',
+    },
+  ] as TeamMemberItem[],
+};
+
 export const contact = {
   eyebrow: "Let's talk about your workflow",
   heading: 'Bring your claim process into a configurable system.',
@@ -244,7 +291,7 @@ export const contact = {
     'Discuss document requirements, verification rules, infrastructure options, and the integrations your organisation needs.',
   buttonText: 'Contact our team',
   mailto:
-    'mailto:asmitdash44@gmail.com,zain.fataks@gmail.com,harsh21doshi@gmail.com,sarat.k.alane@gmail.com?subject=DocuVerity%20Enquiry',
+    'mailto:contact@docuverity.me,zainuddinf@docuverity.me,asmitdash@docuverity.me,harsh21doshi@docuverity.me,saratalane@docuverity.me?subject=DocuVerity%20Enquiry',
 };
 
 export const footer = {
@@ -257,6 +304,7 @@ export const footer = {
     { label: 'Workflow', href: '#workflow' },
     { label: 'Performance', href: '#performance' },
     { label: 'Use cases', href: '#use-cases' },
+    { label: 'Team', href: '#team' },
   ],
   bottomCopy: 'Configurable automotive document verification and workflow automation',
 };

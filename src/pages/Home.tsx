@@ -8,6 +8,7 @@ import { Workflow } from '../components/site/Workflow';
 import { Performance } from '../components/site/Performance';
 import { ExtractionModes } from '../components/site/ExtractionModes';
 import { UseCases } from '../components/site/UseCases';
+import { Team } from '../components/site/Team';
 import { Contact } from '../components/site/Contact';
 
 export const Home: React.FC = () => {
@@ -56,6 +57,9 @@ export const Home: React.FC = () => {
           </div>
           <div className="reveal">
             <UseCases />
+          </div>
+          <div className="reveal">
+            <Team />
           </div>
           <div className="reveal">
             <Contact />
