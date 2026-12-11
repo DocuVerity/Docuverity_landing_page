@@ -1,29 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 264" fill="none">
   <defs>
-    <linearGradient id="shieldGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0F2D5E"/>
-      <stop offset="100%" stop-color="#060E24"/>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1260F5"/>
+      <stop offset="100%" stop-color="#0757E8"/>
     </linearGradient>
-    <linearGradient id="docGrad" x1="16" y1="12" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#3B82F6"/>
-      <stop offset="100%" stop-color="#1F6FEB"/>
-    </linearGradient>
-    <linearGradient id="foldGrad" x1="28" y1="12" x2="36" y2="20" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#93C5FD"/>
-      <stop offset="100%" stop-color="#60A5FA"/>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B2A50"/>
+      <stop offset="100%" stop-color="#092342"/>
     </linearGradient>
   </defs>
-  <!-- Base Shield / D Shape -->
-  <rect width="48" height="48" rx="12" fill="url(#shieldGrad)"/>
-  <rect x="0.5" y="0.5" width="47" height="47" rx="11.5" stroke="#1F6FEB" stroke-opacity="0.3"/>
-  
-  <!-- Outer D / Document outline -->
-  <path d="M14 12H28C33.5228 12 38 16.4772 38 22V26C38 31.5228 33.5228 36 28 36H14V12Z" stroke="#60A5FA" stroke-width="2.5" stroke-linejoin="round"/>
-  
-  <!-- Folded-corner document square inside -->
-  <path d="M19 16H29L34 21V32H19V16Z" fill="url(#docGrad)"/>
-  <path d="M29 16V21H34L29 16Z" fill="url(#foldGrad)"/>
-  
-  <!-- Verification checkmark -->
-  <path d="M23 24.5L25.5 27L30 21" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="264" height="264" rx="56" fill="#FFFFFF"/>
+  <g transform="translate(0, 12)">
+    <path d="M39 78 Q39 66 51 66 H119 V230 H51 Q39 230 39 218 Z" fill="url(#blue)"/>
+    <path d="M76 22 Q76 10 88 10 H151 C195 10 225 40 225 83 V151 H111 Q76 151 76 116 Z" fill="url(#navy)"/>
+    <path d="M76 22 L76 116 Q76 151 111 151 H177 L76 22 Z" fill="#FFFFFF"/>
+    <path d="M177 151 H225 V83 C225 113 204 137 177 151 Z" fill="#071F3B"/>
+  </g>
 </svg>

@@ -1,6 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
-import { ShieldCheck } from 'lucide-react';
 import { certificateConfig } from '../../lib/certificateConfig';
 
 export interface CertificateProps {
@@ -107,8 +106,13 @@ export const Certificate: React.FC<CertificateProps> = ({
 
         {/* Brand in side band */}
         <div className="relative z-10 flex items-center gap-3">
-          <span className="w-10 h-10 rounded-[10px] bg-[#082B78] grid place-items-center text-white border border-white/20">
-            <ShieldCheck size={22} strokeWidth={2} />
+          <span className="w-10 h-10 rounded-[10px] bg-white grid place-items-center shadow-sm p-1.5 flex-shrink-0">
+            <svg viewBox="20 0 224 240" className="w-full h-full" aria-hidden="true">
+              <path d="M39 78 Q39 66 51 66 H119 V230 H51 Q39 230 39 218 Z" fill="#1260F5"/>
+              <path d="M76 22 Q76 10 88 10 H151 C195 10 225 40 225 83 V151 H111 Q76 151 76 116 Z" fill="#0B2A50"/>
+              <path d="M76 22 L76 116 Q76 151 111 151 H177 L76 22 Z" fill="#FFFFFF"/>
+              <path d="M177 151 H225 V83 C225 113 204 137 177 151 Z" fill="#071F3B"/>
+            </svg>
           </span>
           <span className="flex flex-col">
             <strong className="font-['Manrope'] text-lg font-extrabold tracking-wide text-white leading-tight">
