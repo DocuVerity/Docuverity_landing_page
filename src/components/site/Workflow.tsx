@@ -26,10 +26,11 @@ export const Workflow: React.FC = () => {
         <div className="hidden lg:grid grid-cols-5 gap-5 relative pt-4">
           {workflow.steps.map((step, idx) => {
             const Icon = stepIcons[idx];
+            const sideClass = idx < 2 ? 'reveal-left' : idx > 2 ? 'reveal-right' : '';
             return (
               <div
                 key={step.number}
-                className={`flex flex-col p-5 rounded-[22px] apple-glass-light apple-glass-hover group stagger-${idx + 1}`}
+                className={`flex flex-col p-5 rounded-[22px] apple-glass-light apple-glass-hover group stagger-${idx + 1} ${sideClass}`}
               >
                 <div className="flex items-center gap-2 mb-4">
                   <span className="font-heading text-xs font-extrabold text-royal-600 bg-white/90 border border-white px-2.5 py-0.5 rounded-full shadow-xs tracking-wider group-hover:scale-105 transition-transform duration-200">
@@ -69,7 +70,9 @@ export const Workflow: React.FC = () => {
             return (
               <div
                 key={step.number}
-                className="relative z-10 flex items-start gap-4 p-4 rounded-[20px] apple-glass-light group"
+                className={`relative z-10 flex items-start gap-4 p-4 rounded-[20px] apple-glass-light group stagger-${idx + 1} ${
+                  idx % 2 === 0 ? 'reveal-left' : 'reveal-right'
+                }`}
               >
                 <div className="flex flex-col items-center flex-shrink-0">
                   <span className="w-11 h-11 rounded-[13px] bg-white/90 border border-white text-royal-600 grid place-items-center shadow-xs">

@@ -20,7 +20,7 @@ export const CapabilityStrip: React.FC = () => {
                 key={item.title}
                 className={`flex items-center gap-3.5 pt-4 lg:pt-0 ${
                   idx > 0 ? 'lg:pl-6' : ''
-                } group`}
+                } group stagger-${idx + 1} ${idx < 2 ? 'reveal-left' : 'reveal-right'}`}
               >
                 <span className="w-11 h-11 rounded-[14px] bg-white/85 border border-white shadow-[0_4px_14px_rgba(18,96,245,0.10),inset_0_1px_0_#ffffff] grid place-items-center text-royal-600 flex-shrink-0 group-hover:scale-108 group-hover:text-white group-hover:bg-gradient-to-br group-hover:from-[#1260F5] group-hover:to-[#0757E8] transition-all duration-200">
                   <Icon size={20} strokeWidth={2} />

@@ -37,10 +37,12 @@ export const Home: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col ambient-apple-light selection:bg-royal-500 selection:text-white relative">
       <Header />
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         <Hero />
         <div className="relative dot-grid-light">
-          <CapabilityStrip />
+          <div className="reveal">
+            <CapabilityStrip />
+          </div>
           <div className="reveal">
             <Capabilities />
           </div>

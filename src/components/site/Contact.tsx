@@ -24,7 +24,7 @@ export const Contact: React.FC = () => {
             aria-hidden="true"
           />
 
-          <div className="relative z-10 max-w-xl">
+          <div className="relative z-10 max-w-xl reveal-left stagger-1">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/25 mb-4 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]">
               <span className="relative flex h-2 w-2">
                 <span className="animate-beacon absolute inline-flex h-full w-full rounded-full bg-royal-300 opacity-75"></span>
@@ -44,7 +44,7 @@ export const Contact: React.FC = () => {
             </p>
           </div>
 
-          <div className="relative z-10 flex-shrink-0 w-full md:w-auto">
+          <div className="relative z-10 flex-shrink-0 w-full md:w-auto reveal-right stagger-2">
             <a
               href={contact.mailto}
               className="group inline-flex items-center justify-center gap-2.5 px-8 py-4 min-h-[50px] rounded-full bg-white/95 text-navy-950 font-extrabold text-sm border border-white shadow-[0_4px_12px_rgba(0,0,0,0.12),inset_0_1px_0_#ffffff,0_10px_30px_rgba(255,255,255,0.28)] hover:bg-white hover:shadow-[0_14px_38px_rgba(255,255,255,0.45)] btn-shine w-full md:w-auto select-none tracking-tight"

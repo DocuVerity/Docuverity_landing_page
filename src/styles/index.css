@@ -84,7 +84,9 @@ body {
   .reveal .stagger-3,
   .reveal .stagger-4,
   .reveal .stagger-5,
-  .reveal .stagger-6 {
+  .reveal .stagger-6,
+  .reveal .reveal-left,
+  .reveal .reveal-right {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -121,31 +123,49 @@ body {
 }
 
 /* ===== Staggered Child Entry ===== */
-.reveal .stagger-1,
-.reveal .stagger-2,
-.reveal .stagger-3,
-.reveal .stagger-4,
-.reveal .stagger-5,
-.reveal .stagger-6 {
+:where(.reveal) .stagger-1,
+:where(.reveal) .stagger-2,
+:where(.reveal) .stagger-3,
+:where(.reveal) .stagger-4,
+:where(.reveal) .stagger-5,
+:where(.reveal) .stagger-6 {
   opacity: 0;
   transform: translate3d(0, 20px, 0) scale(0.975);
   transition-property: opacity, transform;
   transition-duration: 0.65s;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
-.reveal .stagger-1 { transition-delay: 0.04s; }
-.reveal .stagger-2 { transition-delay: 0.10s; }
-.reveal .stagger-3 { transition-delay: 0.16s; }
-.reveal .stagger-4 { transition-delay: 0.22s; }
-.reveal .stagger-5 { transition-delay: 0.28s; }
-.reveal .stagger-6 { transition-delay: 0.34s; }
+:where(.reveal) .stagger-1 { transition-delay: 0.04s; }
+:where(.reveal) .stagger-2 { transition-delay: 0.10s; }
+:where(.reveal) .stagger-3 { transition-delay: 0.16s; }
+:where(.reveal) .stagger-4 { transition-delay: 0.22s; }
+:where(.reveal) .stagger-5 { transition-delay: 0.28s; }
+:where(.reveal) .stagger-6 { transition-delay: 0.34s; }
 
-.reveal.revealed .stagger-1,
-.reveal.revealed .stagger-2,
-.reveal.revealed .stagger-3,
-.reveal.revealed .stagger-4,
-.reveal.revealed .stagger-5,
-.reveal.revealed .stagger-6 {
+/* ===== Bidirectional Side Scroll Entry ("Come from both sides") ===== */
+:where(.reveal) .reveal-left {
+  opacity: 0;
+  transform: translate3d(-52px, 14px, 0) scale(0.975);
+  transition-property: opacity, transform;
+  transition-duration: 0.72s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+:where(.reveal) .reveal-right {
+  opacity: 0;
+  transform: translate3d(52px, 14px, 0) scale(0.975);
+  transition-property: opacity, transform;
+  transition-duration: 0.72s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:where(.reveal.revealed) .stagger-1,
+:where(.reveal.revealed) .stagger-2,
+:where(.reveal.revealed) .stagger-3,
+:where(.reveal.revealed) .stagger-4,
+:where(.reveal.revealed) .stagger-5,
+:where(.reveal.revealed) .stagger-6,
+:where(.reveal.revealed) .reveal-left,
+:where(.reveal.revealed) .reveal-right {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
 }
@@ -216,6 +236,7 @@ body {
 }
 .apple-glass-hover:hover {
   transform: translate3d(0, -6px, 0) scale(1.008);
+  transition-delay: 0s;
   border-color: rgba(255, 255, 255, 0.95);
   box-shadow:
     0 20px 44px rgba(18, 96, 245, 0.14),

@@ -25,7 +25,9 @@ export const ExtractionModes: React.FC = () => {
                 key={mode.tag}
                 hoverable
                 foldedCorner
-                className={`p-7 sm:p-9 flex flex-col justify-between group stagger-${idx + 1}`}
+                className={`p-7 sm:p-9 flex flex-col justify-between group stagger-${idx + 1} ${
+                  idx === 0 ? 'reveal-left' : 'reveal-right'
+                }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
