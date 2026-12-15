@@ -23,7 +23,7 @@ export const Workflow: React.FC = () => {
         />
 
         {/* Desktop: 5 in a row with continuous animated connector line */}
-        <div className="hidden lg:grid grid-cols-5 gap-5 relative pt-4">
+        <div className="reveal-group hidden lg:grid grid-cols-5 gap-5 relative pt-4">
           {workflow.steps.map((step, idx) => {
             const Icon = stepIcons[idx];
             const sideClass = idx < 2 ? 'reveal-left' : idx > 2 ? 'reveal-right' : '';
@@ -70,7 +70,7 @@ export const Workflow: React.FC = () => {
             return (
               <div
                 key={step.number}
-                className={`relative z-10 flex items-start gap-4 p-4 rounded-[20px] apple-glass-light group stagger-${idx + 1} ${
+                className={`reveal relative z-10 flex items-start gap-4 p-4 rounded-[20px] apple-glass-light group stagger-${idx + 1} ${
                   idx % 2 === 0 ? 'reveal-left' : 'reveal-right'
                 }`}
               >

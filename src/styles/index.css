@@ -86,7 +86,15 @@ body {
   .reveal .stagger-5,
   .reveal .stagger-6,
   .reveal .reveal-left,
-  .reveal .reveal-right {
+  .reveal .reveal-right,
+  .reveal-group .stagger-1,
+  .reveal-group .stagger-2,
+  .reveal-group .stagger-3,
+  .reveal-group .stagger-4,
+  .reveal-group .stagger-5,
+  .reveal-group .stagger-6,
+  .reveal-group .reveal-left,
+  .reveal-group .reveal-right {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -110,47 +118,63 @@ body {
 .hero-enter-5 { opacity: 0; animation: appleEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards; }
 
 /* ===== Apple Spring Scroll Reveal ===== */
-.reveal {
+:where(.reveal) {
   opacity: 0;
-  transform: translate3d(0, 26px, 0) scale(0.985);
-  transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 24px, 0) scale(0.985);
+  transition-property: opacity, transform;
+  transition-duration: 0.7s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
-.reveal.revealed {
+:where(.reveal.revealed) {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-/* ===== Staggered Child Entry ===== */
+/* ===== Staggered Child or Self Entry ===== */
 :where(.reveal) .stagger-1,
+:where(.reveal-group) .stagger-1,
+:where(.reveal.stagger-1),
 :where(.reveal) .stagger-2,
+:where(.reveal-group) .stagger-2,
+:where(.reveal.stagger-2),
 :where(.reveal) .stagger-3,
+:where(.reveal-group) .stagger-3,
+:where(.reveal.stagger-3),
 :where(.reveal) .stagger-4,
+:where(.reveal-group) .stagger-4,
+:where(.reveal.stagger-4),
 :where(.reveal) .stagger-5,
-:where(.reveal) .stagger-6 {
+:where(.reveal-group) .stagger-5,
+:where(.reveal.stagger-5),
+:where(.reveal) .stagger-6,
+:where(.reveal-group) .stagger-6,
+:where(.reveal.stagger-6) {
   opacity: 0;
   transform: translate3d(0, 20px, 0) scale(0.975);
   transition-property: opacity, transform;
   transition-duration: 0.65s;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
-:where(.reveal) .stagger-1 { transition-delay: 0.04s; }
-:where(.reveal) .stagger-2 { transition-delay: 0.10s; }
-:where(.reveal) .stagger-3 { transition-delay: 0.16s; }
-:where(.reveal) .stagger-4 { transition-delay: 0.22s; }
-:where(.reveal) .stagger-5 { transition-delay: 0.28s; }
-:where(.reveal) .stagger-6 { transition-delay: 0.34s; }
+:where(.reveal) .stagger-1, :where(.reveal-group) .stagger-1, :where(.reveal.stagger-1) { transition-delay: 0.04s; }
+:where(.reveal) .stagger-2, :where(.reveal-group) .stagger-2, :where(.reveal.stagger-2) { transition-delay: 0.10s; }
+:where(.reveal) .stagger-3, :where(.reveal-group) .stagger-3, :where(.reveal.stagger-3) { transition-delay: 0.16s; }
+:where(.reveal) .stagger-4, :where(.reveal-group) .stagger-4, :where(.reveal.stagger-4) { transition-delay: 0.22s; }
+:where(.reveal) .stagger-5, :where(.reveal-group) .stagger-5, :where(.reveal.stagger-5) { transition-delay: 0.28s; }
+:where(.reveal) .stagger-6, :where(.reveal-group) .stagger-6, :where(.reveal.stagger-6) { transition-delay: 0.34s; }
 
 /* ===== Bidirectional Side Scroll Entry ("Come from both sides") ===== */
-:where(.reveal) .reveal-left {
+:where(.reveal) .reveal-left,
+:where(.reveal-group) .reveal-left,
+:where(.reveal.reveal-left) {
   opacity: 0;
   transform: translate3d(-52px, 14px, 0) scale(0.975);
   transition-property: opacity, transform;
   transition-duration: 0.72s;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
-:where(.reveal) .reveal-right {
+:where(.reveal) .reveal-right,
+:where(.reveal-group) .reveal-right,
+:where(.reveal.reveal-right) {
   opacity: 0;
   transform: translate3d(52px, 14px, 0) scale(0.975);
   transition-property: opacity, transform;
@@ -159,13 +183,29 @@ body {
 }
 
 :where(.reveal.revealed) .stagger-1,
+:where(.reveal-group.revealed) .stagger-1,
+:where(.reveal.revealed.stagger-1),
 :where(.reveal.revealed) .stagger-2,
+:where(.reveal-group.revealed) .stagger-2,
+:where(.reveal.revealed.stagger-2),
 :where(.reveal.revealed) .stagger-3,
+:where(.reveal-group.revealed) .stagger-3,
+:where(.reveal.revealed.stagger-3),
 :where(.reveal.revealed) .stagger-4,
+:where(.reveal-group.revealed) .stagger-4,
+:where(.reveal.revealed.stagger-4),
 :where(.reveal.revealed) .stagger-5,
+:where(.reveal-group.revealed) .stagger-5,
+:where(.reveal.revealed.stagger-5),
 :where(.reveal.revealed) .stagger-6,
+:where(.reveal-group.revealed) .stagger-6,
+:where(.reveal.revealed.stagger-6),
 :where(.reveal.revealed) .reveal-left,
-:where(.reveal.revealed) .reveal-right {
+:where(.reveal-group.revealed) .reveal-left,
+:where(.reveal.revealed.reveal-left),
+:where(.reveal.revealed) .reveal-right,
+:where(.reveal-group.revealed) .reveal-right,
+:where(.reveal.revealed.reveal-right) {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
 }
@@ -176,7 +216,8 @@ body {
   transform: scaleX(0);
   transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
 }
-.reveal.revealed .perf-bar-fill {
+.reveal.revealed .perf-bar-fill,
+.reveal-group.revealed .perf-bar-fill {
   transform: scaleX(1);
 }
 

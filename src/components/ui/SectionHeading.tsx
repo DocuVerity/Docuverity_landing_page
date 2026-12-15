@@ -21,7 +21,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
 
   return (
     <div
-      className={`max-w-[740px] ${
+      className={`reveal max-w-[740px] ${
         isCenter ? 'mx-auto text-center' : 'text-left'
       } mb-12 sm:mb-16 ${className}`}
     >

@@ -12,7 +12,7 @@ export const CapabilityStrip: React.FC = () => {
       aria-label="Platform flexibility"
     >
       <Container>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 divide-y lg:divide-y-0 lg:divide-x divide-white/70">
+        <div className="reveal-group grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 divide-y lg:divide-y-0 lg:divide-x divide-white/70">
           {capabilityStrip.map((item, idx) => {
             const Icon = stripIcons[idx];
             return (

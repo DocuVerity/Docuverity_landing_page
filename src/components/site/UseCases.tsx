@@ -31,7 +31,7 @@ export const UseCases: React.FC = () => {
                 key={item.title}
                 hoverable
                 foldedCorner
-                className={`p-6 sm:p-7 flex flex-col items-start group stagger-${idx + 1} ${
+                className={`reveal p-6 sm:p-7 flex flex-col items-start group stagger-${idx + 1} ${
                   idx < 2 ? 'reveal-left' : 'reveal-right'
                 }`}
               >
@@ -49,7 +49,7 @@ export const UseCases: React.FC = () => {
           })}
         </div>
 
-        <div className="flex justify-center">
+        <div className="reveal flex justify-center">
           <a
             href={useCases.cta.href}
             className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-gradient-to-r from-[#1260F5] via-[#0757E8] to-[#1260F5] text-white font-bold text-sm border border-royal-400/50 shadow-[0_6px_20px_rgba(18,96,245,0.34),inset_0_1px_0_rgba(255,255,255,0.34)] hover:shadow-[0_12px_32px_rgba(18,96,245,0.45)] btn-shine"

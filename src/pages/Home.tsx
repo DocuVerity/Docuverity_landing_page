@@ -23,12 +23,12 @@ export const Home: React.FC = () => {
         });
       },
       {
-        threshold: 0.05,
-        rootMargin: '0px 0px -20px 0px',
+        threshold: 0.14,
+        rootMargin: '0px 0px -60px 0px',
       }
     );
 
-    const revealElements = document.querySelectorAll('.reveal');
+    const revealElements = document.querySelectorAll('.reveal, .reveal-group');
     revealElements.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
@@ -40,32 +40,16 @@ export const Home: React.FC = () => {
       <main className="flex-1 overflow-x-clip">
         <Hero />
         <div className="relative dot-grid-light">
-          <div className="reveal">
-            <CapabilityStrip />
-          </div>
-          <div className="reveal">
-            <Capabilities />
-          </div>
-          <div className="reveal">
-            <Workflow />
-          </div>
+          <CapabilityStrip />
+          <Capabilities />
+          <Workflow />
         </div>
-        <div className="reveal">
-          <Performance />
-        </div>
+        <Performance />
         <div className="relative dot-grid-light">
-          <div className="reveal">
-            <ExtractionModes />
-          </div>
-          <div className="reveal">
-            <UseCases />
-          </div>
-          <div className="reveal">
-            <Team />
-          </div>
-          <div className="reveal">
-            <Contact />
-          </div>
+          <ExtractionModes />
+          <UseCases />
+          <Team />
+          <Contact />
         </div>
       </main>
       <Footer />

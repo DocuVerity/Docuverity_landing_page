@@ -21,7 +21,7 @@ export const Team: React.FC = () => {
               key={member.email}
               hoverable
               foldedCorner
-              className={`p-6 sm:p-7 flex flex-col justify-between group stagger-${idx + 1} ${
+              className={`reveal p-6 sm:p-7 flex flex-col justify-between group stagger-${idx + 1} ${
                 idx < 2 ? 'reveal-left' : 'reveal-right'
               }`}
             >

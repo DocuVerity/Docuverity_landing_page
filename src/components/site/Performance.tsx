@@ -85,10 +85,10 @@ export const Performance: React.FC = () => {
               return (
                 <div
                   key={measure}
-                  className="grid grid-cols-[1.05fr_0.9fr_1.15fr] gap-4 items-center p-3.5 lg:px-4 rounded-[18px] bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/20 transition-all duration-300 group hover:-translate-y-0.5"
+                  className="reveal-group grid grid-cols-[1.05fr_0.9fr_1.15fr] gap-4 items-center p-3.5 lg:px-4 rounded-[18px] bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-white/20 transition-all duration-300 group hover:-translate-y-0.5"
                 >
                   {/* Measure Column */}
-                  <div className={`flex items-center gap-3.5 pr-2 stagger-${idx + 1} reveal-left`}>
+                  <div className="flex items-center gap-3.5 pr-2 stagger-1 reveal-left">
                     <span className="w-10 h-10 rounded-[12px] bg-white/[0.08] border border-white/15 text-royal-300 grid place-items-center flex-shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] group-hover:bg-gradient-to-br group-hover:from-[#1260F5] group-hover:to-[#0757E8] group-hover:text-white group-hover:border-royal-400/60 group-hover:scale-105 transition-all duration-200">
                       <Icon size={18} strokeWidth={2} />
                     </span>
@@ -98,7 +98,7 @@ export const Performance: React.FC = () => {
                   </div>
 
                   {/* Manual Verification Column */}
-                  <div className={`px-3 py-2 flex flex-col gap-2 stagger-${idx + 1} reveal-left`}>
+                  <div className="px-3 py-2 flex flex-col gap-2 stagger-2 reveal-left">
                     <div className="flex items-start gap-2 text-[13px] text-blue-100/65 font-medium leading-snug">
                       <Minus size={14} className="text-blue-200/40 flex-shrink-0 mt-0.5" />
                       <span>{manual}</span>
@@ -113,7 +113,7 @@ export const Performance: React.FC = () => {
                   </div>
 
                   {/* DocuVerity Highlighted Liquid Glass Column */}
-                  <div className={`p-3.5 rounded-[14px] bg-gradient-to-r from-[#1260F5]/20 via-[#0B2A50]/50 to-[#0757E8]/20 border border-royal-400/35 group-hover:border-royal-400/65 group-hover:from-[#1260F5]/30 group-hover:to-[#0757E8]/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-all duration-200 flex flex-col gap-2 stagger-${idx + 1} reveal-right`}>
+                  <div className="p-3.5 rounded-[14px] bg-gradient-to-r from-[#1260F5]/20 via-[#0B2A50]/50 to-[#0757E8]/20 border border-royal-400/35 group-hover:border-royal-400/65 group-hover:from-[#1260F5]/30 group-hover:to-[#0757E8]/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-all duration-200 flex flex-col gap-2 stagger-2 reveal-right">
                     <div className="flex items-start gap-2.5 text-[13px] font-bold text-white leading-snug">
                       <CheckCircle2
                         size={16}
@@ -144,7 +144,7 @@ export const Performance: React.FC = () => {
             return (
               <div
                 key={measure}
-                className={`p-5 rounded-[22px] apple-glass-dark stagger-${idx + 1} ${
+                className={`reveal p-5 rounded-[22px] apple-glass-dark stagger-1 ${
                   idx % 2 === 0 ? 'reveal-left' : 'reveal-right'
                 }`}
               >
@@ -193,7 +193,7 @@ export const Performance: React.FC = () => {
         </div>
 
         {/* Tested Results Note */}
-        <div className="p-5 sm:p-6 apple-glass-dark rounded-[22px] flex items-start gap-4">
+        <div className="reveal p-5 sm:p-6 apple-glass-dark rounded-[22px] flex items-start gap-4">
           <div className="w-10 h-10 rounded-full bg-royal-500/25 text-royal-300 grid place-items-center flex-shrink-0 border border-royal-400/35 mt-0.5">
             <Gauge size={20} aria-hidden="true" />
           </div>

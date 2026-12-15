@@ -8,7 +8,7 @@ export const Contact: React.FC = () => {
     <section id="contact" className="py-16 sm:py-24 relative">
       <Container>
         <div
-          className="text-white rounded-[28px] p-8 sm:p-12 lg:p-16 flex flex-col md:flex-row md:items-center justify-between gap-8 border border-white/25 shadow-[0_24px_64px_rgba(7,17,31,0.28),inset_0_1px_1px_rgba(255,255,255,0.32)] backdrop-blur-[20px] saturate-[1.8] relative overflow-hidden"
+          className="reveal-group text-white rounded-[28px] p-8 sm:p-12 lg:p-16 flex flex-col md:flex-row md:items-center justify-between gap-8 border border-white/25 shadow-[0_24px_64px_rgba(7,17,31,0.28),inset_0_1px_1px_rgba(255,255,255,0.32)] backdrop-blur-[20px] saturate-[1.8] relative overflow-hidden"
           style={{
             background:
               'radial-gradient(circle 420px at 92% 18%, rgba(18, 96, 245, 0.78) 0%, rgba(18, 96, 245, 0.15) 55%, transparent 75%), linear-gradient(135deg, rgba(7, 17, 31, 0.94) 0%, rgba(9, 35, 66, 0.92) 55%, rgba(11, 42, 80, 0.90) 100%)',
