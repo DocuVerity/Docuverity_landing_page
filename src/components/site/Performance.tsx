@@ -152,9 +152,9 @@ export const Performance: React.FC = () => {
                   <span className="w-9 h-9 rounded-[11px] bg-white/10 border border-white/20 text-royal-300 grid place-items-center flex-shrink-0">
                     <Icon size={17} />
                   </span>
-                  <h4 className="font-heading text-sm font-bold text-white m-0 leading-snug">
+                  <h3 className="font-heading text-sm font-bold text-white m-0 leading-snug">
                     {measure}
-                  </h4>
+                  </h3>
                 </div>
 
                 <div className="space-y-3 text-xs">

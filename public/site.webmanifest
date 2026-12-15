@@ -1,0 +1,21 @@
+{
+  "name": "DocuVerity — Automotive Document Verification Platform",
+  "short_name": "DocuVerity",
+  "description": "Configurable automotive document extraction, OCR & LLM verification, and claim processing platform.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07111F",
+  "theme_color": "#092342",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

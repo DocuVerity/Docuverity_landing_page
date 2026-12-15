@@ -6,30 +6,40 @@ export interface BrandLogoProps {
   height?: number;
 }
 
+const LOGO_ASPECT_RATIO = 855 / 245;
+
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   className = '',
   variant = 'light',
   height = 40,
 }) => {
-  // If variant is 'on-navy', place on a clean white pill/card so it stays legible on dark backgrounds
   if (variant === 'on-navy') {
+    const imgHeight = height - 6;
+    const imgWidth = Math.round(imgHeight * LOGO_ASPECT_RATIO);
     return (
       <div className={`inline-flex items-center px-3.5 py-1.5 rounded-full bg-white border border-white/20 shadow-sm ${className}`}>
         <img
           src="/logo.svg"
           alt="DocuVerity"
-          style={{ height: `${height - 6}px`, width: 'auto' }}
+          width={imgWidth}
+          height={imgHeight}
+          decoding="async"
+          style={{ height: `${imgHeight}px`, width: 'auto' }}
           className="block"
         />
       </div>
     );
   }
 
+  const imgWidth = Math.round(height * LOGO_ASPECT_RATIO);
   return (
     <div className={`inline-flex items-center gap-2.5 ${className}`}>
       <img
         src="/logo.svg"
         alt="DocuVerity"
+        width={imgWidth}
+        height={height}
+        decoding="async"
         style={{ height: `${height}px`, width: 'auto' }}
         className="block"
       />
